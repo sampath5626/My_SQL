@@ -1,0 +1,598 @@
+mysql> use pfs3;
+Database changed
+mysql> --CLAUSES IN MYSQL
+    -> ===================
+    -> --IN MYSQL ARE USED TO CONTROL HOW DATA IS SELESCTED, FILTERED, GROUPED,SORTED OR MODIFIED IN SQL QUERIES
+    -> -- THEY MAKE SQL STATEMENT ARE MORE MEANINGFULL AND POWERFUL 
+    -> -- THINK OF CLAUSES LIKE INSTRUCTIONS GIVEN TO A DATABASE.
+    -> -- SELECT-->WHERE-->GROUP BY-->HAVING-->ORDER
+    -> 
+    -> WHERE CLAUSE
+    -> =============
+    -> -- FILTER RECORDS BASED ON SPECIFIED CONDITIONS THE WHERE CLAUSE CAN BE USE COMPARISION OPERATOR LOGICAL OPERATOR AND ..ETC OPERATORS
+    -> 
+    -> SYNTAX
+    -> --------
+    -> 
+    -> SELECT COLUMN1, COLUMN2.......
+    -> FROM TABLE WHERE CONDITION
+    -> 
+    -> GROUP BY CLAUSE
+    -> ================
+    -> 
+    -> THE GROUP BY  CALUSE USED TO GROUP ROWS HAVING THE SAME VALUES IN ONE OR MORE COLOUMNS IT IS COMMONLY USED WITH AGGEREGATE FUNCTIONS SUCH AS   SUM(), MIN(), MAX(), AVG(), COUNT().
+    -> 
+    -> SYNTAX
+    -> ------
+    -> SELECT COLOUMN-NAME, AGGREGATE_FUNCTION (COLOUMN_NAME)
+    -> FROM TABLE-NAME
+    -> GROUP BY COLOUMN_NAME
+    -> 
+    -> HAVING CLAUSE
+    -> ==============
+    -> THE HAVING CLAUSE IS USED TO FILTER GROUPED RECORDS AFTER GROUP BY CLAUSE. IT IS SIMILAR TO WHERE BUT IT WORKS ON GROUPPED INSTED OF INDIVIDUAL ROWS
+    -> 
+    -> SYNTAX
+    -> --------
+    -> SELECT COLUMN_NAME
+    -> AGGEREGATE_FUNCTION(COLOUMN_NAME)
+    -> FROM TABLE
+    -> GROUP BU COLOUMN_NAME
+    -> HAVING CONDITION
+    -> 
+    -> ORDER BY CLAUSE
+    -> ================
+    -> 
+    -> THE ORDER BY CLAUSE IS USED TO SORT THE RESULT SET IN ASCENDING OR DECENDING ORDER.
+    -> ASC-->ASCENDING ORDER BY DEFAULT
+    -> DES--> DECENDING ORDER
+    -> 
+    -> SYNTAX
+    -> ---------
+    -> SELECT COLUMN_NAME
+    -> FROM TABLE_NAME 
+    -> ORDER BY COLOUMN_NAME ASC
+    -> ^C
+mysql> CREATE TABLE STUDENTS (
+    ->     StudentID INT AUTO_INCREMENT PRIMARY KEY,
+    ->     Name VARCHAR(50),
+    ->     Age INT,
+    ->     Department VARCHAR(30),
+    ->     Marks INT,
+    ->     City VARCHAR(30)
+    -> );
+ERROR 1050 (42S01): Table 'students' already exists
+mysql> DROP STUDENTS;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STUDENTS' at line 1
+mysql> DROP TABLE STUDENTS;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE STUDENTS (
+    ->     StudentID INT AUTO_INCREMENT PRIMARY KEY,
+    ->     Name VARCHAR(50),
+    ->     Age INT,
+    ->     Department VARCHAR(30),
+    ->     Marks INT,
+    ->     City VARCHAR(30)
+    -> );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> INSERT INTO STUDENTS (Name, Age, Department, Marks, City) VALUES
+    -> ('Anil', 20, 'CSE', 85, 'Hyderabad'),
+    -> ('Sneha', 22, 'ECE', 75, 'Mumbai'),
+    -> ('Ravi', 20, 'CSE', NULL, 'Hyderabad'),
+    -> ('Divya', 23, 'MECH', 65, NULL),
+    -> ('Kiran', 22, 'ECE', 75, 'Pune'),
+    -> ('Varun', 21, 'CSE', 92, 'Chennai'),
+    -> ('Priya', 20, 'EEE', 88, 'Delhi'),
+    -> ('John', 22, 'MECH', 55, 'Mumbai'),
+    -> ('Rekha', 21, 'ECE', 75, 'Pune'),
+    -> ('Ramesh', 23, 'EEE', NULL, 'Delhi');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM STUDENTS;
++-----------+--------+------+------------+-------+-----------+
+| StudentID | Name   | Age  | Department | Marks | City      |
++-----------+--------+------+------------+-------+-----------+
+|         1 | Anil   |   20 | CSE        |    85 | Hyderabad |
+|         2 | Sneha  |   22 | ECE        |    75 | Mumbai    |
+|         3 | Ravi   |   20 | CSE        |  NULL | Hyderabad |
+|         4 | Divya  |   23 | MECH       |    65 | NULL      |
+|         5 | Kiran  |   22 | ECE        |    75 | Pune      |
+|         6 | Varun  |   21 | CSE        |    92 | Chennai   |
+|         7 | Priya  |   20 | EEE        |    88 | Delhi     |
+|         8 | John   |   22 | MECH       |    55 | Mumbai    |
+|         9 | Rekha  |   21 | ECE        |    75 | Pune      |
+|        10 | Ramesh |   23 | EEE        |  NULL | Delhi     |
++-----------+--------+------+------------+-------+-----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT*FROM STUDENTS WHERE DEPARTMENR = 'CSE';
+ERROR 1054 (42S22): Unknown column 'DEPARTMENR' in 'where clause'
+mysql> SELECT*FROM STUDENTS WHERE DEPARTMENT = 'CSE';
++-----------+-------+------+------------+-------+-----------+
+| StudentID | Name  | Age  | Department | Marks | City      |
++-----------+-------+------+------------+-------+-----------+
+|         1 | Anil  |   20 | CSE        |    85 | Hyderabad |
+|         3 | Ravi  |   20 | CSE        |  NULL | Hyderabad |
+|         6 | Varun |   21 | CSE        |    92 | Chennai   |
++-----------+-------+------+------------+-------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *FROM STUDENTS WHERE MARKS>80;
++-----------+-------+------+------------+-------+-----------+
+| StudentID | Name  | Age  | Department | Marks | City      |
++-----------+-------+------+------------+-------+-----------+
+|         1 | Anil  |   20 | CSE        |    85 | Hyderabad |
+|         6 | Varun |   21 | CSE        |    92 | Chennai   |
+|         7 | Priya |   20 | EEE        |    88 | Delhi     |
++-----------+-------+------+------------+-------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT*FROM STUDENTS WHERE AGE = 22;
++-----------+-------+------+------------+-------+--------+
+| StudentID | Name  | Age  | Department | Marks | City   |
++-----------+-------+------+------------+-------+--------+
+|         2 | Sneha |   22 | ECE        |    75 | Mumbai |
+|         5 | Kiran |   22 | ECE        |    75 | Pune   |
+|         8 | John  |   22 | MECH       |    55 | Mumbai |
++-----------+-------+------+------------+-------+--------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT*FROM STUDENTS WHERE CITY = 'MUMBAI';
++-----------+-------+------+------------+-------+--------+
+| StudentID | Name  | Age  | Department | Marks | City   |
++-----------+-------+------+------------+-------+--------+
+|         2 | Sneha |   22 | ECE        |    75 | Mumbai |
+|         8 | John  |   22 | MECH       |    55 | Mumbai |
++-----------+-------+------+------------+-------+--------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT*FROM STUDENTS WHERE MARKS > 70 AND MARKS <90;
++-----------+-------+------+------------+-------+-----------+
+| StudentID | Name  | Age  | Department | Marks | City      |
++-----------+-------+------+------------+-------+-----------+
+|         1 | Anil  |   20 | CSE        |    85 | Hyderabad |
+|         2 | Sneha |   22 | ECE        |    75 | Mumbai    |
+|         5 | Kiran |   22 | ECE        |    75 | Pune      |
+|         7 | Priya |   20 | EEE        |    88 | Delhi     |
+|         9 | Rekha |   21 | ECE        |    75 | Pune      |
++-----------+-------+------+------------+-------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT* FROM STUDENTS;
++-----------+--------+------+------------+-------+-----------+
+| StudentID | Name   | Age  | Department | Marks | City      |
++-----------+--------+------+------------+-------+-----------+
+|         1 | Anil   |   20 | CSE        |    85 | Hyderabad |
+|         2 | Sneha  |   22 | ECE        |    75 | Mumbai    |
+|         3 | Ravi   |   20 | CSE        |  NULL | Hyderabad |
+|         4 | Divya  |   23 | MECH       |    65 | NULL      |
+|         5 | Kiran  |   22 | ECE        |    75 | Pune      |
+|         6 | Varun  |   21 | CSE        |    92 | Chennai   |
+|         7 | Priya  |   20 | EEE        |    88 | Delhi     |
+|         8 | John   |   22 | MECH       |    55 | Mumbai    |
+|         9 | Rekha  |   21 | ECE        |    75 | Pune      |
+|        10 | Ramesh |   23 | EEE        |  NULL | Delhi     |
++-----------+--------+------+------------+-------+-----------+
+10 rows in set (0.00 sec)
+
+mysql> --GROUP BY CLAUSE
+    -> --1. DISPLAY THE TOTAL NO OF STUDENTS IN EACH DEPARTMENT
+    -> ^C
+mysql> SELECT DEPARTMENT, COUNT(*) AS "TOTAL COUNT"
+    -> FROM STUDENTS GROUP BY DEPARTMENT;
++------------+-------------+
+| DEPARTMENT | TOTAL COUNT |
++------------+-------------+
+| CSE        |           3 |
+| ECE        |           3 |
+| MECH       |           2 |
+| EEE        |           2 |
++------------+-------------+
+4 rows in set (0.01 sec)
+
+mysql> -- DISPLAY THE AVG MARKS OF STUDENTS IN EVERY DEPARTMENT 
+mysql> SELECT DEPARTMENT, AVG(*) AS 'AVG OF EACH DEPT'
+    -> FROM STUDENTS GROUP BY DEPARTMENT;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '*) AS 'AVG OF EACH DEPT'
+FROM STUDENTS GROUP BY DEPARTMENT' at line 1
+mysql> SELECT DEPARTMENT, AVG(MARKS) AS 'AVG OF EACH DEPT'
+    -> FROM STUDENTS GROUP BY DEPARTMENT;
++------------+------------------+
+| DEPARTMENT | AVG OF EACH DEPT |
++------------+------------------+
+| CSE        |          88.5000 |
+| ECE        |          75.0000 |
+| MECH       |          60.0000 |
+| EEE        |          88.0000 |
++------------+------------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT DEPARTMENT, MAX(MARKS) AS 'MAXIMUN MARKS'
+    -> FROM STUDENTS GROUP BY DEPARTMENT;
++------------+---------------+
+| DEPARTMENT | MAXIMUN MARKS |
++------------+---------------+
+| CSE        |            92 |
+| ECE        |            75 |
+| MECH       |            65 |
+| EEE        |            88 |
++------------+---------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT DEPARTMENT, MIN(MARKS) AS 'MINIMUN MARKS'
+    -> FROM STUDENTS GROUP BY DEPARTMENT;
++------------+---------------+
+| DEPARTMENT | MINIMUN MARKS |
++------------+---------------+
+| CSE        |            85 |
+| ECE        |            75 |
+| MECH       |            55 |
+| EEE        |            88 |
++------------+---------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT DEPARTMENT, SUM(MARKS) AS 'TOTAL MARKS'
+    -> FROM STUDENTS GROUP BY DEPARTMENT;
++------------+-------------+
+| DEPARTMENT | TOTAL MARKS |
++------------+-------------+
+| CSE        |         177 |
+| ECE        |         225 |
+| MECH       |         120 |
+| EEE        |          88 |
++------------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> -- HAVING CLAUSE
+mysql> -- DISPLAY DEPARTMENTS HAVING MORE THAN TWO STUDENTS
+mysql> SELECT DEPARTMENT COUNT(*) AS TOTAL_STUDENTS
+    -> FROM STUDENTS GROUP BY DEPARTMENT HAVING TOTAL_STUDENTS>2;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COUNT(*) AS TOTAL_STUDENTS
+FROM STUDENTS GROUP BY DEPARTMENT HAVING TOTAL_STUDEN' at line 1
+mysql> SELECT DEPARTMENT, COUNT(*) AS TOTAL_STUDENTS
+    -> FROM STUDENTS GROUP BY DEPARTMENT HAVING TOTAL_STUDENTS>2;
++------------+----------------+
+| DEPARTMENT | TOTAL_STUDENTS |
++------------+----------------+
+| CSE        |              3 |
+| ECE        |              3 |
++------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT DEPARTMENT, AVG(MARKS) AS TOTAL_STUDENTS
+    -> FROM STUDENTS GROUP BY DEPARTMENT HAVING TOTAL_STUDENTS>75;
++------------+----------------+
+| DEPARTMENT | TOTAL_STUDENTS |
++------------+----------------+
+| CSE        |        88.5000 |
+| EEE        |        88.0000 |
++------------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT* FROM STUDENTS;
++-----------+--------+------+------------+-------+-----------+
+| StudentID | Name   | Age  | Department | Marks | City      |
++-----------+--------+------+------------+-------+-----------+
+|         1 | Anil   |   20 | CSE        |    85 | Hyderabad |
+|         2 | Sneha  |   22 | ECE        |    75 | Mumbai    |
+|         3 | Ravi   |   20 | CSE        |  NULL | Hyderabad |
+|         4 | Divya  |   23 | MECH       |    65 | NULL      |
+|         5 | Kiran  |   22 | ECE        |    75 | Pune      |
+|         6 | Varun  |   21 | CSE        |    92 | Chennai   |
+|         7 | Priya  |   20 | EEE        |    88 | Delhi     |
+|         8 | John   |   22 | MECH       |    55 | Mumbai    |
+|         9 | Rekha  |   21 | ECE        |    75 | Pune      |
+|        10 | Ramesh |   23 | EEE        |  NULL | Delhi     |
++-----------+--------+------+------------+-------+-----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT CITY, COUNT(*) AS "CITIES WITH MORETHAN ONE STUDENT"
+    -> FROM STUDENTS GROUP BY CITY HAVING CITIES WITH MORETHAN ONE STUDENT >1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WITH MORETHAN ONE STUDENT >1' at line 2
+mysql> SELECT CITY, COUNT(*) AS "CITIES WITH MORETHAN ONE STUDENT"
+    -> FROM STUDENTS GROUP BY CITY HAVING CITIES WITH CITIES WITH MORETHAN ONE STUDENT >1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WITH CITIES WITH MORETHAN ONE STUDENT >1' at line 2
+mysql> SELECT CITY, COUNT(*) AS "CITIES WITH MORETHAN ONE STUDENT"
+    -> ^C
+mysql> SELECT CITY, COUNT(*) AS "CITIES"
+    -> FROM STUDENTS
+    -> GROUP BY CITY HAVING CITIES>1;
++-----------+--------+
+| CITY      | CITIES |
++-----------+--------+
+| Hyderabad |      2 |
+| Mumbai    |      2 |
+| Pune      |      2 |
+| Delhi     |      2 |
++-----------+--------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUDENTS ORDER BY NAME;
++-----------+--------+------+------------+-------+-----------+
+| StudentID | Name   | Age  | Department | Marks | City      |
++-----------+--------+------+------------+-------+-----------+
+|         1 | Anil   |   20 | CSE        |    85 | Hyderabad |
+|         4 | Divya  |   23 | MECH       |    65 | NULL      |
+|         8 | John   |   22 | MECH       |    55 | Mumbai    |
+|         5 | Kiran  |   22 | ECE        |    75 | Pune      |
+|         7 | Priya  |   20 | EEE        |    88 | Delhi     |
+|        10 | Ramesh |   23 | EEE        |  NULL | Delhi     |
+|         3 | Ravi   |   20 | CSE        |  NULL | Hyderabad |
+|         9 | Rekha  |   21 | ECE        |    75 | Pune      |
+|         2 | Sneha  |   22 | ECE        |    75 | Mumbai    |
+|         6 | Varun  |   21 | CSE        |    92 | Chennai   |
++-----------+--------+------+------------+-------+-----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT *  FROM STUDENTS ORDER BY MARKS;
++-----------+--------+------+------------+-------+-----------+
+| StudentID | Name   | Age  | Department | Marks | City      |
++-----------+--------+------+------------+-------+-----------+
+|         3 | Ravi   |   20 | CSE        |  NULL | Hyderabad |
+|        10 | Ramesh |   23 | EEE        |  NULL | Delhi     |
+|         8 | John   |   22 | MECH       |    55 | Mumbai    |
+|         4 | Divya  |   23 | MECH       |    65 | NULL      |
+|         2 | Sneha  |   22 | ECE        |    75 | Mumbai    |
+|         5 | Kiran  |   22 | ECE        |    75 | Pune      |
+|         9 | Rekha  |   21 | ECE        |    75 | Pune      |
+|         1 | Anil   |   20 | CSE        |    85 | Hyderabad |
+|         7 | Priya  |   20 | EEE        |    88 | Delhi     |
+|         6 | Varun  |   21 | CSE        |    92 | Chennai   |
++-----------+--------+------+------------+-------+-----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT *  FROM STUDENTS ORDER BY MARKS DESC;
++-----------+--------+------+------------+-------+-----------+
+| StudentID | Name   | Age  | Department | Marks | City      |
++-----------+--------+------+------------+-------+-----------+
+|         6 | Varun  |   21 | CSE        |    92 | Chennai   |
+|         7 | Priya  |   20 | EEE        |    88 | Delhi     |
+|         1 | Anil   |   20 | CSE        |    85 | Hyderabad |
+|         2 | Sneha  |   22 | ECE        |    75 | Mumbai    |
+|         5 | Kiran  |   22 | ECE        |    75 | Pune      |
+|         9 | Rekha  |   21 | ECE        |    75 | Pune      |
+|         4 | Divya  |   23 | MECH       |    65 | NULL      |
+|         8 | John   |   22 | MECH       |    55 | Mumbai    |
+|         3 | Ravi   |   20 | CSE        |  NULL | Hyderabad |
+|        10 | Ramesh |   23 | EEE        |  NULL | Delhi     |
++-----------+--------+------+------------+-------+-----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUDENTS ORDER BY CITY DESC;
++-----------+--------+------+------------+-------+-----------+
+| StudentID | Name   | Age  | Department | Marks | City      |
++-----------+--------+------+------------+-------+-----------+
+|         5 | Kiran  |   22 | ECE        |    75 | Pune      |
+|         9 | Rekha  |   21 | ECE        |    75 | Pune      |
+|         2 | Sneha  |   22 | ECE        |    75 | Mumbai    |
+|         8 | John   |   22 | MECH       |    55 | Mumbai    |
+|         1 | Anil   |   20 | CSE        |    85 | Hyderabad |
+|         3 | Ravi   |   20 | CSE        |  NULL | Hyderabad |
+|         7 | Priya  |   20 | EEE        |    88 | Delhi     |
+|        10 | Ramesh |   23 | EEE        |  NULL | Delhi     |
+|         6 | Varun  |   21 | CSE        |    92 | Chennai   |
+|         4 | Divya  |   23 | MECH       |    65 | NULL      |
++-----------+--------+------+------------+-------+-----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT DEPARTMENT, AVG(MARKS) AS "AVG MARKS"
+    -> FROM STUDENT WHERE AGE>20
+    -> GROUP BY DEPARTMENT 
+    -> HAVING AVG MARKS>70
+    -> ORDER BY AVG MARKS DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'MARKS>70
+ORDER BY AVG MARKS DESC' at line 4
+mysql> SELECT DEPARTMENT, AVG(MARKS) AS AVG_MARKS
+    -> FROM STUDENT WHERE AGE>20
+    -> GROUP BY DEPARTMENT 
+    -> HAVING AVG_MARKS>70
+    -> ORDER BY AVG_MARKS DESC;
+ERROR 1054 (42S22): Unknown column 'DEPARTMENT' in 'field list'
+mysql> SELECT Department, AVG(MARKS) AS AVG_MARKS
+    -> FROM STUDENT WHERE AGE>20
+    -> GROUP BY DEPARTMENT 
+    -> HAVING AVG_MARKS>70
+    -> ORDER BY AVG_MARKS DESC;
+ERROR 1054 (42S22): Unknown column 'Department' in 'field list'
+mysql> SELECT DEPARTMENT, AVG(MARKS) AS AVG_MARKS
+    -> FROM STUDENTS WHERE AGE>20
+    -> GROUP BY DEPARTMENT 
+    -> HAVING AVG_MARKS>70
+    -> ORDER BY AVG_MARKS DESC;
++------------+-----------+
+| DEPARTMENT | AVG_MARKS |
++------------+-----------+
+| CSE        |   92.0000 |
+| ECE        |   75.0000 |
++------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT * FROM STUDENTS;
++-----------+--------+------+------------+-------+-----------+
+| StudentID | Name   | Age  | Department | Marks | City      |
++-----------+--------+------+------------+-------+-----------+
+|         1 | Anil   |   20 | CSE        |    85 | Hyderabad |
+|         2 | Sneha  |   22 | ECE        |    75 | Mumbai    |
+|         3 | Ravi   |   20 | CSE        |  NULL | Hyderabad |
+|         4 | Divya  |   23 | MECH       |    65 | NULL      |
+|         5 | Kiran  |   22 | ECE        |    75 | Pune      |
+|         6 | Varun  |   21 | CSE        |    92 | Chennai   |
+|         7 | Priya  |   20 | EEE        |    88 | Delhi     |
+|         8 | John   |   22 | MECH       |    55 | Mumbai    |
+|         9 | Rekha  |   21 | ECE        |    75 | Pune      |
+|        10 | Ramesh |   23 | EEE        |  NULL | Delhi     |
++-----------+--------+------+------------+-------+-----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT CITY COUNT(*) AS TOTAL_STU
+    -> ^C
+mysql> SELECT CITY, COUNT(*) AS TOTAL_STU
+    -> FROM STUDENTS
+    -> WHERE MARKS>70
+    -> GROUP BY CITY 
+    -> HAVING TOTAL_STU>1
+    -> ORDER BY TOTAL_STU;
++------+-----------+
+| CITY | TOTAL_STU |
++------+-----------+
+| Pune |         2 |
++------+-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT DEPARTMENT, SUM(marks) AS TOTAL_MARKS
+    -> FROM STUDENTS
+    -> WHERE CITY IN ('HYDERABAD','PUNE')
+    -> GROUP BY DEPARTMENT
+    -> HAVING TOTAL_MARKS>100
+    -> ORDER BY TOTAL_MARKS DESC;
++------------+-------------+
+| DEPARTMENT | TOTAL_MARKS |
++------------+-------------+
+| ECE        |         150 |
++------------+-------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT CITY,  MAX(MARKS)
+    -> AS HIGH_MARKS
+    -> FROM STUDENTS
+    -> WHERE DEPARTMENT = 'ECE'
+    -> GROUP BY CITY
+    -> HAVING  MAX(MARKS)>70
+    -> ORDER BY HIGH_MARKS DESC;
++--------+------------+
+| CITY   | HIGH_MARKS |
++--------+------------+
+| Mumbai |         75 |
+| Pune   |         75 |
++--------+------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT DEPARRTMENT, AVG(AGE)
+    -> AS AVG_AGE
+    -> WHERE CITY IS NOT NULL
+    -> GROUP BY DEPARTMENT 
+    -> HAVING AVG(AGE)>20
+    -> ORDER BY DEPARTMENT;
+ERROR 1054 (42S22): Unknown column 'DEPARRTMENT' in 'field list'
+mysql> SELECT DEPARTMENT, AVG(AGE)
+    -> AS AVG_AGE
+    -> WHERE CITY IS NOT NULL
+    -> GROUP BY DEPARTMENT 
+    -> HAVING AVG(AGE)>20
+    -> ORDER BY DEPARTMENT;
+ERROR 1054 (42S22): Unknown column 'DEPARTMENT' in 'field list'
+mysql> SELECT DEPARRTMENT, AVG(AGE)
+    -> AS AVG_AGE FROM STUDENTS
+    -> WHERE CITY IS NOT NULL
+    -> GROUP BY DEPARTMENT 
+    -> HAVING AVG(AGE)>20
+    -> ORDER BY DEPARTMENT;
+ERROR 1054 (42S22): Unknown column 'DEPARRTMENT' in 'field list'
+mysql> SELECT DEPARTMENT, AVG(AGE)
+    -> AS AVG_AGE FROM STUDENTS
+    -> WHERE CITY IS NOT NULL
+    -> GROUP BY DEPARTMENT 
+    -> HAVING AVG(AGE)>20
+    -> ORDER BY DEPARTMENT;
++------------+---------+
+| DEPARTMENT | AVG_AGE |
++------------+---------+
+| CSE        | 20.3333 |
+| ECE        | 21.6667 |
+| EEE        | 21.5000 |
+| MECH       | 22.0000 |
++------------+---------+
+4 rows in set (0.00 sec)
+
+mysql> CREATE TABLE sales (
+    ->    sale_id INT PRIMARY KEY,
+    ->    product VARCHAR(50),
+    ->    category VARCHAR(50),
+    ->    units_sold INT,
+    ->    unit_price INT,
+    ->    region VARCHAR(50)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> 
+mysql> INSERT INTO sales (sale_id, product, category, units_sold, unit_price, region) VALUES
+    -> (1,  'Keyboard',    'Electronics', 10, 1200,  'North'),
+    -> (2,  'Monitor',     'Electronics', 5,  7000,  'South'),
+    -> (3,  'Chair',       'Furniture',   15, 2500,  'North'),
+    -> (4,  'Desk',        'Furniture',   7,  4500,  'West'),
+    -> (5,  'Mouse',       'Electronics', 20, 800,   'East'),
+    -> (6,  'Sofa',        'Furniture',   3,  15000, 'South'),
+    -> (7,  'Headphones',  'Electronics', 8,  1800,  'North'),
+    -> (8,  'Laptop',      'Electronics', 6,  55000, 'West'),
+    -> (9,  'Table',       'Furniture',   12, 6000,  'East'),
+    -> (10, 'Fan',         'HomeAppliance', 18, 3000, 'South'),
+    -> (11, 'AC',          'HomeAppliance', 4, 35000, 'North'),
+    -> (12, 'Cupboard',    'Furniture',   5, 12000, 'West'),
+    -> (13, 'Printer',     'Electronics', 9, 9000,  'East'),
+    -> (14, 'Bed',         'Furniture',   2, 25000, 'South'),
+    -> (15, 'Mobile',      'Electronics', 14, 20000, 'North');
+Query OK, 15 rows affected (0.01 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql> -- TOTAL UNITS SOLD PER CATAGORY WHERE TOTAL UNITS>20
+mysql> -- TOTAL REVENUE PER REGION WHERE REVENUE>50000
+mysql> -- COUNT OF PRODUCTS PER CATEGORY WITH MORE THAN 2 PRODUCTS
+mysql> -- AVERAGE UNIT PRICE PER CATEGORY < 5000
+mysql> -- REGIONS WITH MORE THAN 1 ELECTRONIC PRODUCT
+mysql> SELECT *FROM SALES
+    -> ;
++---------+------------+---------------+------------+------------+--------+
+| sale_id | product    | category      | units_sold | unit_price | region |
++---------+------------+---------------+------------+------------+--------+
+|       1 | Keyboard   | Electronics   |         10 |       1200 | North  |
+|       2 | Monitor    | Electronics   |          5 |       7000 | South  |
+|       3 | Chair      | Furniture     |         15 |       2500 | North  |
+|       4 | Desk       | Furniture     |          7 |       4500 | West   |
+|       5 | Mouse      | Electronics   |         20 |        800 | East   |
+|       6 | Sofa       | Furniture     |          3 |      15000 | South  |
+|       7 | Headphones | Electronics   |          8 |       1800 | North  |
+|       8 | Laptop     | Electronics   |          6 |      55000 | West   |
+|       9 | Table      | Furniture     |         12 |       6000 | East   |
+|      10 | Fan        | HomeAppliance |         18 |       3000 | South  |
+|      11 | AC         | HomeAppliance |          4 |      35000 | North  |
+|      12 | Cupboard   | Furniture     |          5 |      12000 | West   |
+|      13 | Printer    | Electronics   |          9 |       9000 | East   |
+|      14 | Bed        | Furniture     |          2 |      25000 | South  |
+|      15 | Mobile     | Electronics   |         14 |      20000 | North  |
++---------+------------+---------------+------------+------------+--------+
+15 rows in set (0.00 sec)
+
+mysql> SELECT CATEGORY SUM(UNITS_SOLD)
+    -> AS TOATL_UNITS FROM SALES
+    -> HAVING SUM(UNITS_SOLD)>20;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'SUM(UNITS_SOLD)
+AS TOATL_UNITS FROM SALES
+HAVING SUM(UNITS_SOLD)>20' at line 1
+mysql> SELECT CATEGORY, SUM(UNITS_SOLD)
+    -> AS TOATL_UNITS FROM SALES
+    -> HAVING SUM(UNITS_SOLD)>20;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'pfs3.SALES.category'; this is incompatible with sql_mode=only_full_group_by
+mysql> SELECT CATEGORY, SUM(UNITS_SOLD)
+    -> AS TOATL_UNITS FROM SALES
+    -> WHRE SUM(UNITS_SOLD)>20
+    -> ^C
+mysql> SELECT CATEGORY, SUM(UNITS_SOLD)
+    -> AS TOATL_UNITS FROM SALES
+    -> WHERE SUM(UNITS_SOLD)>20;
+ERROR 1111 (HY000): Invalid use of group function
+mysql> SELECT CATEGORY, SUM(UNITS_SOLD)
+    -> AS TOATL_UNITS FROM SALES
+    -> GROUP BY CATEGORY HAVING SUM(UNITS_SOLD)>20;
++---------------+-------------+
+| CATEGORY      | TOATL_UNITS |
++---------------+-------------+
+| Electronics   |          72 |
+| Furniture     |          44 |
+| HomeAppliance |          22 |
++---------------+-------------+
+3 rows in set (0.00 sec)
+
+mysql> Terminal close -- exit!

@@ -1,0 +1,142 @@
+Day 1
+=========
+Frontend
+-----------
+1.the part of a website that the user interacts with directly is called frountend
+2.in the frontend it is also reffered as client side of the appilication
+3.it includes everything that user experience directly
+4.HTML, CSS, JavaScript, BootStrip are the languages used for frountend development
+
+Backend
+========
+1. Backend is the server side of the website
+2. It stores and arranges the data also make sure everything on the client side website works fine
+3. in backend there are some languages like java, python, php, .net,.. etc
+
+API
+====
+it means application programming interface. which is the collection of communication protocols used by
+various programsto communicate between them
+
+Storage Areas
+===============
+
+As part of our applications we required to store data like customers information, billing information, calls information... etc
+
+to store this data we required storages areas
+
+there are 2 types of storage areas such as
+1.Temparary Storage area
+2.permanant storage area
+
+1.Temparary Storage Area
+---------------------------
+
+these are the memory areas where the data will be stored temporally.
+
+eg:- all JVM memory areas (like Heap Area, stack Area, Method Area, PC Resistors, Native Method Stacks). once JVM Shut down all 
+these memory areas will cleared automatically
+
+2.Permanant Storage Areas
+--------------------------
+
+Also known as persistent storage areas. here we can store data permanently 
+ex: File systems, Databases, Datawarehouse, Bigdata,.......etc.
+
+File Management Systems(FMS)
+============================
+def: A file management system is a system where data is stored in files on the operating systems.
+each application program must handle it's own storage data, retrieval and update
+File systems can be provided by the Local operating systems
+
+file systems are best suitable for to store very less amount of information.(like KB)
+
+ex:
+a library management system storing books in separate text files like books.txt,members.txt.
+
+Limitations of Filemanagment System(FMS)
+-------------------------------------------
+
+1.Data Redundancy :- same data stored in multiple files
+2.data inconsistency :- update in one file may not be reflected in  another
+3.poor data Security :-No proper accessed control
+4.Diffucult data retrieval :-searching required custom programs
+5.Integrity issues :- no constrains (eg : Roll no uniqueness)
+6.Scalability issues :- hard to  maintain data grows
+
+
+to overcome the above problems of File systems, we should go for databases
+
+Database management System
+--------------------------
+A dbms is a collection of programms that enables to user to create a manage and manupilation of data 
+it acts as an interface between user and database
+
+Advantage od dbms
+--------------------
+1. We can store huge amount of information in database
+2. Query language support is avalible for every datatbase and hence we can perform 
+database operations  very easily
+3. to accesses data present in database , compulsory username and password must be
+required hence data is secured 
+4. inside database data will be stored in the form of tables. while developing database
+table schemas database admin follow various normalization techniques and we can implement various constrains like Unique
+key Constraint, primary key constrants, ..etc which prevents data duplications hencw there is no chance od 
+data inconsistency problems
+
+Limitations of DAtabases
+-------------------------
+1. database cannot store huge amount of information like terabytes(1000gb) of data
+2. database can provide support for only structured data(tabular data or relational data)
+and cannot provide support for semi structured data like(xml files) and unstructured data (like
+video files, audio files, images.. etc)
+
+to overcome these problems we should go for advances storage area like big data, warehouse. etc...
+
+
+Interview Questions
+-------------------------
+what are differences between file management system and data base management system(DBMS)
+-----------------------------------------------------------------------------------------
+
+Data is stored in separate files | data is stored in structured database
+high data redundancy             | reduce data redundancy
+difficult to maintain and update | easy to maintain and update
+security is limited              | provides strong security mechanism
+data sharing is difficult        | multiple user can access the data simultaneously
+no relationship between files    | support relationship between tables
+Backup and recovery are difficult| provides backup and recovery features
+data inconsistency may occur     | maintain data consistency and integrity
+suitable for small applications  | suitable for small , medium, and large applications
+
+
+
+what is the difference between a File system and DBMS?
+A file System stores data in separate file and may lead to data redundancy and
+security issues, A DBMS stores data in Structured manner using tables reduces  redundancy , provides security
+support multiple users and ensures data consistency and integrity
+
+What is data, field, record, database
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

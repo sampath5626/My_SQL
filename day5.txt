@@ -1,0 +1,435 @@
+mysql> USE SAM;
+Database changed
+mysql> -- DAY 5
+mysql> -- APPROCH 1
+mysql> -- ---------
+mysql> --INSERT INTO TABLE-NAME (CLOUMN1,COLUMN2........COLUMN-N)VALUES(VALUE1,VALUE2, VALUE3....)
+    -> --SHOW TABLES;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '--INSERT INTO TABLE-NAME (CLOUMN1,COLUMN2........COLUMN-N)VALUES(VALUE1,VALUE2, ' at line 1
+mysql> SHOW TABLES;
++---------------+
+| Tables_in_sam |
++---------------+
+| company_staff |
++---------------+
+1 row in set (0.08 sec)
+
+mysql> USE PFS3;
+Database changed
+mysql> DESC EMPLOYEES;
+ERROR 1146 (42S02): Table 'pfs3.employees' doesn't exist
+mysql> DESC CODEGNAN_EMPLOYEES;
+ERROR 1146 (42S02): Table 'pfs3.codegnan_employees' doesn't exist
+mysql> DESC CODEGNAN_EMPLOYEE;
+ERROR 1146 (42S02): Table 'pfs3.codegnan_employee' doesn't exist
+mysql> DESC CODEGNAN_EMPLOYE;
+ERROR 1146 (42S02): Table 'pfs3.codegnan_employe' doesn't exist
+mysql> SHOW TABLES;
++----------------+
+| Tables_in_pfs3 |
++----------------+
+| company_staff  |
+| employee       |
+| student        |
++----------------+
+3 rows in set (0.00 sec)
+
+mysql> DESC EMPLOYEE;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| EMPID     | char(5)     | YES  |     | NULL    |       |
+| FIRSTNAME | varchar(30) | YES  |     | NULL    |       |
+| LASTNAME  | varchar(30) | YES  |     | NULL    |       |
+| AGE       | int         | YES  |     | NULL    |       |
+| DOJ       | date        | YES  |     | NULL    |       |
+| ADDRESS   | tinytext    | YES  |     | NULL    |       |
+| DEPT      | varchar(50) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+7 rows in set (0.00 sec)
+
+mysql> INSERT INTO EMPLOYEE(EMPID,FIRSTNAME,LASTNAME,AGE,DOJ,ADDRESS,DEPT)
+    -> VALUES
+    -> ('E001','MALLI',ARJUN',27,'2024-03-20','HYD','JAVA');
+    '> ^C
+mysql> INSERT INTO EMPLOYEE(EMPID,FIRSTNAME,LASTNAME,AGE,DOJ,ADDRESS,DEPT)
+    -> VALUES
+    -> ('E001','MALLI','ARJUN',27,'2024-03-20','HYD','JAVA');
+Query OK, 1 row affected (0.10 sec)
+
+mysql> SELECT*FROM EMPLOYEE;
++-------+-----------+----------+------+------------+---------+------+
+| EMPID | FIRSTNAME | LASTNAME | AGE  | DOJ        | ADDRESS | DEPT |
++-------+-----------+----------+------+------------+---------+------+
+| E001  | MALLI     | ARJUN    |   27 | 2024-03-20 | HYD     | JAVA |
++-------+-----------+----------+------+------------+---------+------+
+1 row in set (0.07 sec)
+
+mysql> INSERT INTO EMPLOYEE(EMPID,FIRSTNAME,LASTNAME,AGE,DOJ,ADDRESS,DEPT)
+    -> VALUES
+    -> ('E002','CAHRAN','SAI',22,'2024-03-21','PWD','PYTHON'),
+    -> ('E003','HARSHA','GOPAL',20,'2024-03-21','VSP','PYTHON');
+Query OK, 2 rows affected (0.08 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT*FROM EMPLOYEE;
++-------+-----------+----------+------+------------+---------+--------+
+| EMPID | FIRSTNAME | LASTNAME | AGE  | DOJ        | ADDRESS | DEPT   |
++-------+-----------+----------+------+------------+---------+--------+
+| E001  | MALLI     | ARJUN    |   27 | 2024-03-20 | HYD     | JAVA   |
+| E002  | CAHRAN    | SAI      |   22 | 2024-03-21 | PWD     | PYTHON |
+| E003  | HARSHA    | GOPAL    |   20 | 2024-03-21 | VSP     | PYTHON |
++-------+-----------+----------+------+------------+---------+--------+
+3 rows in set (0.00 sec)
+
+mysql> USE SAM;
+Database changed
+mysql> SHOW TABLES;
++---------------+
+| Tables_in_sam |
++---------------+
+| company_staff |
++---------------+
+1 row in set (0.00 sec)
+
+mysql> DESC COMPANY_STAFF;
++--------------+----------------------------------------------------+------+-----+---------+-------+
+| Field        | Type                                               | Null | Key | Default | Extra |
++--------------+----------------------------------------------------+------+-----+---------+-------+
+| EMP_ID       | int                                                | YES  |     | NULL    |       |
+| AGE          | tinyint                                            | YES  |     | NULL    |       |
+| EXPERINCE    | smallint                                           | YES  |     | NULL    |       |
+| GENDER       | char(1)                                            | YES  |     | NULL    |       |
+| EMP_NAME     | varchar(50)                                        | YES  |     | NULL    |       |
+| ADRESS       | tinytext                                           | YES  |     | NULL    |       |
+| SALARY       | decimal(10,2)                                      | YES  |     | NULL    |       |
+| DEPARTMENT   | enum('HR','IT','SALES','FINANCE','SUPPORT')        | YES  |     | NULL    |       |
+| SKILLS       | set('JAVA','PYTHON','SQL','EXCEL','COMMUNICATION') | YES  |     | NULL    |       |
+| JOINING_DATE | date                                               | YES  |     | NULL    |       |
++--------------+----------------------------------------------------+------+-----+---------+-------+
+10 rows in set (0.00 sec)
+
+mysql> INSERT INTO COMPANY_STAFF(EMP_ID,AGE,EXPERINCE,GENDER,EMP_NAME,ADRESS,SALARY,DEPARTMENT,SKILLS,JOINING_DATA)
+    -> VALUE
+    -> ('E001',21,2,'M','CHARAN','PARAWADA',90000,'AI&ML','PYTHON','2026-09-26');
+ERROR 1054 (42S22): Unknown column 'JOINING_DATA' in 'field list'
+mysql> INSERT INTO COMPANY_STAFF(EMP_ID,AGE,EXPERINCE,GENDER,EMP_NAME,ADRESS,SALARY,DEPARTMENT,SKILLS,JOINING_DATA)
+    -> VALUE
+    -> ('E001',21,2,'M','CHARAN','PARAWADA',90000,('SALES'),'PYTHON','2026-09-26');
+ERROR 1054 (42S22): Unknown column 'JOINING_DATA' in 'field list'
+mysql> USE PFS3; 
+Database changed
+mysql> SELECT*FROM EMPLOYEE;
++-------+-----------+----------+------+------------+---------+--------+
+| EMPID | FIRSTNAME | LASTNAME | AGE  | DOJ        | ADDRESS | DEPT   |
++-------+-----------+----------+------+------------+---------+--------+
+| E001  | MALLI     | ARJUN    |   27 | 2024-03-20 | HYD     | JAVA   |
+| E002  | CAHRAN    | SAI      |   22 | 2024-03-21 | PWD     | PYTHON |
+| E003  | HARSHA    | GOPAL    |   20 | 2024-03-21 | VSP     | PYTHON |
++-------+-----------+----------+------+------------+---------+--------+
+3 rows in set (0.00 sec)
+
+mysql> INSERT INTO EMPLOYEE VALUES
+    -> ('E004','RAKUL PREET','SING',28,'2025-03-18','MUMBAI','ART')
+    -> ;
+Query OK, 1 row affected (0.07 sec)
+
+mysql> INSERT INTO EMPLOYEE VALUES
+    -> ('E004','MOHITH','RAM',22,'2025-03-11','VSP','FINANCE'),
+    -> ('E004','SWAMY','KUNDHAN',22,'2026-03-11','VSP','TRAINING');
+Query OK, 2 rows affected (0.00 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT*FROM EMPLOYEE;
++-------+-------------+----------+------+------------+---------+----------+
+| EMPID | FIRSTNAME   | LASTNAME | AGE  | DOJ        | ADDRESS | DEPT     |
++-------+-------------+----------+------+------------+---------+----------+
+| E001  | MALLI       | ARJUN    |   27 | 2024-03-20 | HYD     | JAVA     |
+| E002  | CAHRAN      | SAI      |   22 | 2024-03-21 | PWD     | PYTHON   |
+| E003  | HARSHA      | GOPAL    |   20 | 2024-03-21 | VSP     | PYTHON   |
+| E004  | RAKUL PREET | SING     |   28 | 2025-03-18 | MUMBAI  | ART      |
+| E004  | MOHITH      | RAM      |   22 | 2025-03-11 | VSP     | FINANCE  |
+| E004  | SWAMY       | KUNDHAN  |   22 | 2026-03-11 | VSP     | TRAINING |
++-------+-------------+----------+------+------------+---------+----------+
+6 rows in set (0.00 sec)
+
+mysql> USE SAM;
+Database changed
+mysql> DESC COMPANY_STAFF;
++--------------+----------------------------------------------------+------+-----+---------+-------+
+| Field        | Type                                               | Null | Key | Default | Extra |
++--------------+----------------------------------------------------+------+-----+---------+-------+
+| EMP_ID       | int                                                | YES  |     | NULL    |       |
+| AGE          | tinyint                                            | YES  |     | NULL    |       |
+| EXPERINCE    | smallint                                           | YES  |     | NULL    |       |
+| GENDER       | char(1)                                            | YES  |     | NULL    |       |
+| EMP_NAME     | varchar(50)                                        | YES  |     | NULL    |       |
+| ADRESS       | tinytext                                           | YES  |     | NULL    |       |
+| SALARY       | decimal(10,2)                                      | YES  |     | NULL    |       |
+| DEPARTMENT   | enum('HR','IT','SALES','FINANCE','SUPPORT')        | YES  |     | NULL    |       |
+| SKILLS       | set('JAVA','PYTHON','SQL','EXCEL','COMMUNICATION') | YES  |     | NULL    |       |
+| JOINING_DATE | date                                               | YES  |     | NULL    |       |
++--------------+----------------------------------------------------+------+-----+---------+-------+
+10 rows in set (0.00 sec)
+
+mysql> INSERT INTO COMPANY_STAFF(EMP_ID,AGE,EXPERINCE,GENDER,EMP_NAME,ADRESS,SALARY,DEPARTMENT,SKILLS,JOINING_DATA)
+    -> VALUE
+    -> ('E001',21,2,'M','CHARAN','PARAWADA',90000,'HR','PYTHON','2026-09-26');
+ERROR 1054 (42S22): Unknown column 'JOINING_DATA' in 'field list'
+mysql> ^C
+mysql> INSERT INTO COMPANY_STAFF(EMP_ID,AGE,EXPERINCE,GENDER,EMP_NAME,ADRESS,SALARY,DEPARTMENT,SKILLS,JOINING_DATA)
+    -> VALUES
+    -> INSERT INTO COMPANY_STAFF(EMP_ID,AGE,EXPERINCE,GENDER,EMP_NAME,ADRESS,SALARY,DEPARTMENT,SKILLS,JOINING_DATA);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'INSERT INTO COMPANY_STAFF(EMP_ID,AGE,EXPERINCE,GENDER,EMP_NAME,ADRESS,SALARY,DEP' at line 3
+mysql> INSERT INTO COMPANY_STAFF(EMP_ID,AGE,EXPERINCE,GENDER,EMP_NAME,ADRESS,SALARY,DEPARTMENT,SKILLS,JOINING_DATA);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1
+mysql> INSERT INTO COMPANY_STAFF(EMP_ID,AGE,EXPERINCE,GENDER,EMP_NAME,ADRESS,SALARY,DEPARTMENT,SKILLS,JOINING_DATA)
+    -> VALUES
+    -> ('E001',21,2,'M','CHARAN','PARAWADA',90000,'HR','PYTHON','2026-09-26');
+ERROR 1054 (42S22): Unknown column 'JOINING_DATA' in 'field list'
+mysql> INSERT INTO COMPANY_STAFF(EMP_ID,AGE,EXPERINCE,GENDER,EMP_NAME,ADRESS,SALARY,DEPARTMENT,SKILLS,JOINING_DATA)
+    -> VALUES
+    -> (01,21,2,'M','CHARAN','PARAWADA',90000,'HR','PYTHON','2026-09-26');
+ERROR 1054 (42S22): Unknown column 'JOINING_DATA' in 'field list'
+mysql> INSERT INTO COMPANY_STAFF(EMP_ID,AGE,EXPERINCE,GENDER,EMP_NAME,ADRESS,SALARY,DEPARTMENT,SKILLS,JOINING_DATE)
+    -> VALUES
+    -> (01,21,2,'M','CHARAN','PARAWADA',90000,'HR','PYTHON','2026-09-26');
+Query OK, 1 row affected (0.07 sec)
+
+mysql> SELEST*FROM COMPANY_STAFF;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'SELEST*FROM COMPANY_STAFF' at line 1
+mysql> SELECT*FROM COMPANY_STAFF;
++--------+------+-----------+--------+----------+----------+----------+------------+--------+--------------+
+| EMP_ID | AGE  | EXPERINCE | GENDER | EMP_NAME | ADRESS   | SALARY   | DEPARTMENT | SKILLS | JOINING_DATE |
++--------+------+-----------+--------+----------+----------+----------+------------+--------+--------------+
+|      1 |   21 |         2 | M      | CHARAN   | PARAWADA | 90000.00 | HR         | PYTHON | 2026-09-26   |
++--------+------+-----------+--------+----------+----------+----------+------------+--------+--------------+
+1 row in set (0.00 sec)
+
+mysql> USE PFS3;
+Database changed
+mysql> SELECT*FROM EMPLOYEE;
++-------+-------------+----------+------+------------+---------+----------+
+| EMPID | FIRSTNAME   | LASTNAME | AGE  | DOJ        | ADDRESS | DEPT     |
++-------+-------------+----------+------+------------+---------+----------+
+| E001  | MALLI       | ARJUN    |   27 | 2024-03-20 | HYD     | JAVA     |
+| E002  | CAHRAN      | SAI      |   22 | 2024-03-21 | PWD     | PYTHON   |
+| E003  | HARSHA      | GOPAL    |   20 | 2024-03-21 | VSP     | PYTHON   |
+| E004  | RAKUL PREET | SING     |   28 | 2025-03-18 | MUMBAI  | ART      |
+| E004  | MOHITH      | RAM      |   22 | 2025-03-11 | VSP     | FINANCE  |
+| E004  | SWAMY       | KUNDHAN  |   22 | 2026-03-11 | VSP     | TRAINING |
++-------+-------------+----------+------+------------+---------+----------+
+6 rows in set (0.00 sec)
+
+mysql> --INSERT INTO EMPLOYEE(FIRSTNAME,DOJ,LASTNAME,EMPID,ADDRESS)
+    -> VALUES
+    -> ('SHANMUKH','2025-12-21','SAI','EO10','ANALYST');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '--INSERT INTO EMPLOYEE(FIRSTNAME,DOJ,LASTNAME,EMPID,ADDRESS)
+VALUES
+('SHANMUKH',' at line 1
+mysql> INSERT INTO EMPLOYEE(FIRSTNAME,DOJ,LASTNAME,EMPID,ADDRESS)
+    -> VALUES
+    -> ('SHANMUKH','2025-12-21','SAI','EO10','ANALYST');
+Query OK, 1 row affected (0.08 sec)
+
+mysql> SELECT *FROM EMPLOYEE;
++-------+-------------+----------+------+------------+---------+----------+
+| EMPID | FIRSTNAME   | LASTNAME | AGE  | DOJ        | ADDRESS | DEPT     |
++-------+-------------+----------+------+------------+---------+----------+
+| E001  | MALLI       | ARJUN    |   27 | 2024-03-20 | HYD     | JAVA     |
+| E002  | CAHRAN      | SAI      |   22 | 2024-03-21 | PWD     | PYTHON   |
+| E003  | HARSHA      | GOPAL    |   20 | 2024-03-21 | VSP     | PYTHON   |
+| E004  | RAKUL PREET | SING     |   28 | 2025-03-18 | MUMBAI  | ART      |
+| E004  | MOHITH      | RAM      |   22 | 2025-03-11 | VSP     | FINANCE  |
+| E004  | SWAMY       | KUNDHAN  |   22 | 2026-03-11 | VSP     | TRAINING |
+| EO10  | SHANMUKH    | SAI      | NULL | 2025-12-21 | ANALYST | NULL     |
++-------+-------------+----------+------+------------+---------+----------+
+7 rows in set (0.00 sec)
+
+mysql> INSERT INTO EMPLOYEE(EMPID,ADRESS,FIRSTNAME,DEPT) VALUES ('E008','ELURU','SUNNY','SCAMMERS');
+ERROR 1054 (42S22): Unknown column 'ADRESS' in 'field list'
+mysql> INSERT INTO EMPLOYEE(EMPID,ADDRESS,FIRSTNAME,DEPT) VALUES ('E008','ELURU','SUNNY','SCAMMERS');
+Query OK, 1 row affected (0.07 sec)
+
+mysql> INSERT INTO EMPLOYEE(EMPID,ADDRESS,FIRSTNAME,DEPT) VALUES ('E008','ELURU','SUNNY','SCAMMERS');
+Query OK, 1 row affected (0.07 sec)
+
+mysql> SELECT *FROM EMPLOYEE;
++-------+-------------+----------+------+------------+---------+----------+
+| EMPID | FIRSTNAME   | LASTNAME | AGE  | DOJ        | ADDRESS | DEPT     |
++-------+-------------+----------+------+------------+---------+----------+
+| E001  | MALLI       | ARJUN    |   27 | 2024-03-20 | HYD     | JAVA     |
+| E002  | CAHRAN      | SAI      |   22 | 2024-03-21 | PWD     | PYTHON   |
+| E003  | HARSHA      | GOPAL    |   20 | 2024-03-21 | VSP     | PYTHON   |
+| E004  | RAKUL PREET | SING     |   28 | 2025-03-18 | MUMBAI  | ART      |
+| E004  | MOHITH      | RAM      |   22 | 2025-03-11 | VSP     | FINANCE  |
+| E004  | SWAMY       | KUNDHAN  |   22 | 2026-03-11 | VSP     | TRAINING |
+| EO10  | SHANMUKH    | SAI      | NULL | 2025-12-21 | ANALYST | NULL     |
+| E008  | SUNNY       | NULL     | NULL | NULL       | ELURU   | SCAMMERS |
+| E008  | SUNNY       | NULL     | NULL | NULL       | ELURU   | SCAMMERS |
++-------+-------------+----------+------+------------+---------+----------+
+9 rows in set (0.00 sec)
+
+mysql> -- INSERT INTO TABLE NAME SET COLOUMN-NAME=VALUE,COLUMN-NAME=VALUE,.....COLUMN-NAME=VALUE
+mysql> INSERT INTO EMPLOYEE SET EMPID = 'E010',FIRSTNAME = 'BHUSHAN',LASTNAME = 'KUMARR',AGE = 23,DOJ = '2024-08-23',ADDRESS='VIJAYAWADA',DEPT='FIRE';
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT *FROM EMPLOYEE;
++-------+-------------+----------+------+------------+------------+----------+
+| EMPID | FIRSTNAME   | LASTNAME | AGE  | DOJ        | ADDRESS    | DEPT     |
++-------+-------------+----------+------+------------+------------+----------+
+| E001  | MALLI       | ARJUN    |   27 | 2024-03-20 | HYD        | JAVA     |
+| E002  | CAHRAN      | SAI      |   22 | 2024-03-21 | PWD        | PYTHON   |
+| E003  | HARSHA      | GOPAL    |   20 | 2024-03-21 | VSP        | PYTHON   |
+| E004  | RAKUL PREET | SING     |   28 | 2025-03-18 | MUMBAI     | ART      |
+| E004  | MOHITH      | RAM      |   22 | 2025-03-11 | VSP        | FINANCE  |
+| E004  | SWAMY       | KUNDHAN  |   22 | 2026-03-11 | VSP        | TRAINING |
+| EO10  | SHANMUKH    | SAI      | NULL | 2025-12-21 | ANALYST    | NULL     |
+| E008  | SUNNY       | NULL     | NULL | NULL       | ELURU      | SCAMMERS |
+| E008  | SUNNY       | NULL     | NULL | NULL       | ELURU      | SCAMMERS |
+| E010  | BHUSHAN     | KUMARR   |   23 | 2024-08-23 | VIJAYAWADA | FIRE     |
++-------+-------------+----------+------+------------+------------+----------+
+10 rows in set (0.00 sec)
+
+mysql> --UPDATE
+    -> ---------
+    -> --SYNTAX : UPDATE TABLE NAME SET COLOUMN-NAME = VALUE WHERE CONDITION;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '--UPDATE
+-------
+--SYNTAX : UPDATE TABLE NAME SET COLOUMN-NAME = VALUE WHERE CON' at line 1
+mysql> UPDATE EMPLOYEE SET FIRSTNAME = ANIRUSH WHERE EMPID = E008; 
+ERROR 1054 (42S22): Unknown column 'E008' in 'where clause'
+mysql> UPDATE EMPLOYEE SET FIRSTNAME = ANIRUSH WHERE EMPID = 'E008'; 
+ERROR 1054 (42S22): Unknown column 'ANIRUSH' in 'field list'
+mysql> UPDATE EMPLOYEE SET FIRSTNAME = 'ANIRUSH' WHERE EMPID = 'E008'; 
+Query OK, 2 rows affected (0.07 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> UPDATE EMPLOYEE SET LASTNAME ='VEERA' WHERE EMPID ='E008';
+Query OK, 2 rows affected (0.07 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> UPDATE EMPLOYEE SET DEPT ='MEDICAL, WHERE FIRSTNAME='SHANMUKH';
+    '> ^C
+mysql> UPDATE EMPLOYEE SET DEPT ='MEDICAL', WHERE FIRSTNAME='SHANMUKH';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE FIRSTNAME='SHANMUKH'' at line 1
+mysql> UPDATE EMPLOYEE SET DEPT ='MEDICAL', WHERE FIRSTNAME='SHANMUKH';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE FIRSTNAME='SHANMUKH'' at line 1
+mysql> UPDATE EMPLOYEE
+    -> SET DEPT = 'MEDICAL'
+    -> WHERE FIRSTNAME = 'SHANMUKH';
+Query OK, 1 row affected (0.07 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> DELETE FROM EMPLOYEE
+    -> WHERE EMPID='E008';
+Query OK, 2 rows affected (0.07 sec)
+
+mysql> UPDATE EMPLOYEE
+    -> SET EMPID = E005 
+    -> WHERE FIRSTNAME = 'MOHITH';
+ERROR 1054 (42S22): Unknown column 'E005' in 'field list'
+mysql> UPDATE EMPLOYEE
+    -> SET EMPID = 'E005' 
+    -> WHERE FIRSTNAME = 'MOHITH';
+Query OK, 1 row affected (0.07 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE EMPLOYEE
+    -> SET EMPID = 'E006' 
+    -> AND ADRESS ='PARAWADA'
+    -> WHERE LASTNAME = 'KUNDHAN';
+ERROR 1054 (42S22): Unknown column 'ADRESS' in 'field list'
+mysql> UPDATE EMPLOYEE
+    -> SET EMPID = 'E006' 
+    -> AND ADDRESS ='PARAWADA'
+    -> WHERE LASTNAME = 'KUNDHAN';
+ERROR 1292 (22007): Truncated incorrect DOUBLE value: 'E006'
+mysql> CREATE TABLE EMP(EMPID AUTO_INCREMENT PRIMARY KEY,
+    -> NAME VARCHAR(100),
+    -> DEPARTMENT VARCHAR(50),
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'AUTO_INCREMENT PRIMARY KEY,
+NAME VARCHAR(100),
+DEPARTMENT VARCHAR(50),
+)' at line 1
+mysql> CREATE TABLE EMP(EMPID AUTO_INCREMENT PRIMARY KEY,
+    -> NAME VARCHAR(100),
+    -> DEPARTMENT VARCHAR(50));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'AUTO_INCREMENT PRIMARY KEY,
+NAME VARCHAR(100),
+DEPARTMENT VARCHAR(50))' at line 1
+mysql> CREATE TABLE EMP(EMPID INT AUTO_INCREMENT PRIMARY KEY,
+    -> NAME VARCHAR(100),
+    -> DEPARTMENT VARCHAR(50));
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> INSERT INTO EMP(NAME, DEPARTMENT)
+    -> VALUES
+    -> ('SAM','ANALYST'),
+    -> ('CHARAN','DEVOLOPER');
+Query OK, 2 rows affected (0.07 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM EMP;
++-------+--------+------------+
+| EMPID | NAME   | DEPARTMENT |
++-------+--------+------------+
+|     1 | SAM    | ANALYST    |
+|     2 | CHARAN | DEVOLOPER  |
++-------+--------+------------+
+2 rows in set (0.00 sec)
+
+mysql> CREATE TABLE PERSONS AS
+    -> SELECT*FROM EMP;
+Query OK, 2 rows affected (0.10 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> DESC PERSONS;
++------------+--------------+------+-----+---------+-------+
+| Field      | Type         | Null | Key | Default | Extra |
++------------+--------------+------+-----+---------+-------+
+| EMPID      | int          | NO   |     | 0       |       |
+| NAME       | varchar(100) | YES  |     | NULL    |       |
+| DEPARTMENT | varchar(50)  | YES  |     | NULL    |       |
++------------+--------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *FROM PERSONS;
++-------+--------+------------+
+| EMPID | NAME   | DEPARTMENT |
++-------+--------+------------+
+|     1 | SAM    | ANALYST    |
+|     2 | CHARAN | DEVOLOPER  |
++-------+--------+------------+
+2 rows in set (0.00 sec)
+
+mysql> CREATE TABLE PRODUCTS(
+    -> PRODUCT INT PRIMARY KEY,
+    -> PRICE DECIMAL(10,2),
+    -> QUANTITY INT,
+    -> TOTALAMOUNT DECIMAL(10,2) GENERATED ALWAYS AS (PRICE*QUANTITY) SRORED);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'SRORED)' at line 5
+mysql> CREATE TABLE PRODUCTS(
+    -> PRODUCT INT PRIMARY KEY,
+    -> PRICE DECIMAL(10,2),
+    -> QUANTITY INT,
+    -> TOTALAMOUNT DECIMAL(10,2) GENERATED ALWAYS AS (PRICE*QUANTITY) STORED);
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> INSERT INTO PRODUCTS(PRODUCT,PRICE,QUANTITY)VALUES
+    -> (1,50,3)
+    -> ,(2,100,2);
+Query OK, 2 rows affected (0.01 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+mysql> SELECT*FROM PRODUCTS;
++---------+--------+----------+-------------+
+| PRODUCT | PRICE  | QUANTITY | TOTALAMOUNT |
++---------+--------+----------+-------------+
+|       1 |  50.00 |        3 |      150.00 |
+|       2 | 100.00 |        2 |      200.00 |
++---------+--------+----------+-------------+
+2 rows in set (0.00 sec)
+
+mysql> Terminal close -- exit!

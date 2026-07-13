@@ -1,0 +1,689 @@
+mysql> CREATE TABLE TAB1(NUMID INT(3));
+Query OK, 0 rows affected, 1 warning (0.03 sec)
+
+mysql> CREATE TABLE TAB2(NUMID INT(3));
+Query OK, 0 rows affected, 1 warning (0.03 sec)
+
+mysql> INSERT INTO TAB1 VALUES (10),(11),(12),(14);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO TAB2 VALUES (11),(12),(13),(15);
+Query OK, 4 rows affected (0.01 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> SELECT*FROM TAB1;
++-------+
+| NUMID |
++-------+
+|    10 |
+|    11 |
+|    12 |
+|    14 |
++-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT*FROM TAB2;
++-------+
+| NUMID |
++-------+
+|    11 |
+|    12 |
+|    13 |
+|    15 |
++-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT *FROM TAB1 INNER JOIN TAB2
+    -> TAB1.NUMID = TAB2.NUMID;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.NUMID = TAB2.NUMID' at line 2
+mysql> SELECT *FROM TAB1 INNER JOIN TAB2
+    -> ON TAB1.NUMID = TAB2.NUMID;
++-------+-------+
+| NUMID | NUMID |
++-------+-------+
+|    11 |    11 |
+|    12 |    12 |
++-------+-------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *FROM TAB1 INNER JOIN TAB2
+    -> ^C
+mysql> SELECT *FROM TAB1 LEFT JOIN TAB2
+    -> ON TAB1.NUMID = TAB2.NUMID;
++-------+-------+
+| NUMID | NUMID |
++-------+-------+
+|    10 |  NULL |
+|    11 |    11 |
+|    12 |    12 |
+|    14 |  NULL |
++-------+-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT *FROM TAB1 RIGHT JOIN TAB2
+    -> ON TAB1.NUMID = TAB2.NUMID;
++-------+-------+
+| NUMID | NUMID |
++-------+-------+
+|    11 |    11 |
+|    12 |    12 |
+|  NULL |    13 |
+|  NULL |    15 |
++-------+-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT *FROM TAB1 LEFT JOIN TAB2
+    -> ON TAB1.NUMID = TAB2.NUMID
+    -> UNION
+    -> SELECT *FROM TAB1 RIGHT JOIN TAB2
+    -> ON TAB1.NUMID = TAB2.NUMID;
++-------+-------+
+| NUMID | NUMID |
++-------+-------+
+|    10 |  NULL |
+|    11 |    11 |
+|    12 |    12 |
+|    14 |  NULL |
+|  NULL |    13 |
+|  NULL |    15 |
++-------+-------+
+6 rows in set (0.02 sec)
+
+mysql> SELECT *FROM TAB1
+    -> CROSS JOIN
+    -> TAB2;
++-------+-------+
+| NUMID | NUMID |
++-------+-------+
+|    14 |    11 |
+|    12 |    11 |
+|    11 |    11 |
+|    10 |    11 |
+|    14 |    12 |
+|    12 |    12 |
+|    11 |    12 |
+|    10 |    12 |
+|    14 |    13 |
+|    12 |    13 |
+|    11 |    13 |
+|    10 |    13 |
+|    14 |    15 |
+|    12 |    15 |
+|    11 |    15 |
+|    10 |    15 |
++-------+-------+
+16 rows in set (0.00 sec)
+
+mysql> SHOW TABLES;
++---------------------+
+| Tables_in_pfs3      |
++---------------------+
+| company_staff       |
+| course              |
+| course_completed    |
+| emp                 |
+| employee            |
+| employee_attendance |
+| employees           |
+| orders              |
+| persons             |
+| product             |
+| products            |
+| sales               |
+| student             |
+| students            |
+| studentscores       |
+| tab1                |
+| tab2                |
++---------------------+
+17 rows in set (0.01 sec)
+
+mysql> DROP TABLE EMPLOYEES;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> CREATE TABLE Employees (
+    ->     emp_id INT PRIMARY KEY,
+    ->     name VARCHAR(100),
+    ->     department_id INT,
+    ->     salary DECIMAL(10,2)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> 
+mysql> CREATE TABLE Departments (
+    ->     department_id INT PRIMARY KEY,
+    ->     department_name VARCHAR(100)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> 
+mysql> CREATE TABLE Projects (
+    ->     project_id INT PRIMARY KEY,
+    ->     project_name VARCHAR(100),
+    ->     emp_id INT
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> 
+mysql> 
+mysql> 
+mysql> INSERT INTO Departments (department_id, department_name) VALUES
+    -> (1, 'Human Resources'),
+    -> (2, 'Engineering'),
+    -> (3, 'Marketing'),
+    -> (4, 'Finance'),
+    -> (5, 'Operations');
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> 
+mysql> INSERT INTO Employees (emp_id, name, department_id, salary) VALUES
+    -> (101, 'Arjun', 1, 50000),
+    -> (102, 'Bhavana', 2, 65000),
+    -> (103, 'Charan', 2, 72000),
+    -> (104, 'Divya', 3, 45000),
+    -> (105, 'Eswar', NULL, 40000),
+    -> (106, 'Farhan', 4, 55000),
+    -> (107, 'Gowri', 2, 62000),
+    -> (108, 'Harish', 5, 48000),
+    -> (109, 'Ishita', NULL, 53000),
+    -> (110, 'Jagan', 3, 60000);
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> 
+mysql> 
+mysql> INSERT INTO Projects (project_id, project_name, emp_id) VALUES
+    -> (201, 'Website Redesign', 102),
+    -> (202, 'Mobile Banking App', 103),
+    -> (203, 'Marketing Campaign', 104),
+    -> (204, 'Payroll System', 106),
+    -> (205, 'Backend Optimization', 107),
+    -> (206, 'Cloud Migration', 102),
+    -> (207, 'Customer Analytics', 110),
+    -> (208, 'Inventory System', NULL);
+Query OK, 8 rows affected (0.01 sec)
+Records: 8  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM EMPLOYEES;
++--------+---------+---------------+----------+
+| emp_id | name    | department_id | salary   |
++--------+---------+---------------+----------+
+|    101 | Arjun   |             1 | 50000.00 |
+|    102 | Bhavana |             2 | 65000.00 |
+|    103 | Charan  |             2 | 72000.00 |
+|    104 | Divya   |             3 | 45000.00 |
+|    105 | Eswar   |          NULL | 40000.00 |
+|    106 | Farhan  |             4 | 55000.00 |
+|    107 | Gowri   |             2 | 62000.00 |
+|    108 | Harish  |             5 | 48000.00 |
+|    109 | Ishita  |          NULL | 53000.00 |
+|    110 | Jagan   |             3 | 60000.00 |
++--------+---------+---------------+----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT *FROM DEPARTMENTS;
++---------------+-----------------+
+| department_id | department_name |
++---------------+-----------------+
+|             1 | Human Resources |
+|             2 | Engineering     |
+|             3 | Marketing       |
+|             4 | Finance         |
+|             5 | Operations      |
++---------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT *FROM PROJECTS;
++------------+----------------------+--------+
+| project_id | project_name         | emp_id |
++------------+----------------------+--------+
+|        201 | Website Redesign     |    102 |
+|        202 | Mobile Banking App   |    103 |
+|        203 | Marketing Campaign   |    104 |
+|        204 | Payroll System       |    106 |
+|        205 | Backend Optimization |    107 |
+|        206 | Cloud Migration      |    102 |
+|        207 | Customer Analytics   |    110 |
+|        208 | Inventory System     |   NULL |
++------------+----------------------+--------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT NAME FROM EMPLOYEES INNER JOIN DEPARTMENTS;
++---------+
+| NAME    |
++---------+
+| Arjun   |
+| Arjun   |
+| Arjun   |
+| Arjun   |
+| Arjun   |
+| Bhavana |
+| Bhavana |
+| Bhavana |
+| Bhavana |
+| Bhavana |
+| Charan  |
+| Charan  |
+| Charan  |
+| Charan  |
+| Charan  |
+| Divya   |
+| Divya   |
+| Divya   |
+| Divya   |
+| Divya   |
+| Eswar   |
+| Eswar   |
+| Eswar   |
+| Eswar   |
+| Eswar   |
+| Farhan  |
+| Farhan  |
+| Farhan  |
+| Farhan  |
+| Farhan  |
+| Gowri   |
+| Gowri   |
+| Gowri   |
+| Gowri   |
+| Gowri   |
+| Harish  |
+| Harish  |
+| Harish  |
+| Harish  |
+| Harish  |
+| Ishita  |
+| Ishita  |
+| Ishita  |
+| Ishita  |
+| Ishita  |
+| Jagan   |
+| Jagan   |
+| Jagan   |
+| Jagan   |
+| Jagan   |
++---------+
+50 rows in set (0.00 sec)
+
+mysql> SELECT NAME FROM EMPLOYEES INNER JOIN DEPARTMENT_NAME FROM DEPARTMENTS;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM DEPARTMENTS' at line 1
+mysql> SELECT NAME FROM EMPLOYEES INNER JOIN DEPARTMENT_ID FROM DEPARTMENTS;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM DEPARTMENTS' at line 1
+mysql> SELECT NAME FROM EMPLOYEES INNER JOIN DEPARTMENTS ON EMPLOYEES.department_id = DEPARTMENTS.department_id;
++---------+
+| NAME    |
++---------+
+| Arjun   |
+| Bhavana |
+| Charan  |
+| Divya   |
+| Farhan  |
+| Gowri   |
+| Harish  |
+| Jagan   |
++---------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT  EMPLOYEES.NAME FROM EMPLOYEES INNER JOIN DEPARTMENTS ON EMPLOYEES.department_id = DEPARTMENTS.department_id;
++---------+
+| NAME    |
++---------+
+| Arjun   |
+| Bhavana |
+| Charan  |
+| Divya   |
+| Farhan  |
+| Gowri   |
+| Harish  |
+| Jagan   |
++---------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT E.EMP_ID,
+    -> E.NAME, D.DEPARTMENT_NAME
+    -> FROM EMPLOYEES E
+    -> INNER JOIN DEPARTMENTS D
+    -> ON E.department_id=D.department_id;
++--------+---------+-----------------+
+| EMP_ID | NAME    | DEPARTMENT_NAME |
++--------+---------+-----------------+
+|    101 | Arjun   | Human Resources |
+|    102 | Bhavana | Engineering     |
+|    103 | Charan  | Engineering     |
+|    104 | Divya   | Marketing       |
+|    106 | Farhan  | Finance         |
+|    107 | Gowri   | Engineering     |
+|    108 | Harish  | Operations      |
+|    110 | Jagan   | Marketing       |
++--------+---------+-----------------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT DISTINT E.EMP_ID,
+    -> E.NAME,FROM EMPLOYEES E
+    -> INNER JOIN PROJRCTS P
+    -> ON E.EMP_ID = P.EMP_ID;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.EMP_ID,
+E.NAME,FROM EMPLOYEES E
+INNER JOIN PROJRCTS P
+ON E.EMP_ID = P.EMP_ID' at line 1
+mysql> SELECT DISTINCT E.EMP_ID,
+    -> E.NAME,FROM EMPLOYEES E
+    -> INNER JOIN PROJRCTS P
+    -> ON E.EMP_ID = P.EMP_ID;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'FROM EMPLOYEES E
+INNER JOIN PROJRCTS P
+ON E.EMP_ID = P.EMP_ID' at line 2
+mysql> SELECT DISTINT E.EMP_ID,
+    -> E.NAME FROM EMPLOYEES E
+    -> INNER JOIN PROJRCTS P
+    -> ON E.EMP_ID = P.EMP_ID;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.EMP_ID,
+E.NAME FROM EMPLOYEES E
+INNER JOIN PROJRCTS P
+ON E.EMP_ID = P.EMP_ID' at line 1
+mysql> SELECT DISTINT E.EMP_ID,
+    -> E.NAME FROM EMPLOYEES E
+    -> INNER JOIN PROJECTS P
+    -> ON E.EMP_ID = P.EMP_ID;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.EMP_ID,
+E.NAME FROM EMPLOYEES E
+INNER JOIN PROJECTS P
+ON E.EMP_ID = P.EMP_ID' at line 1
+mysql> SELECT DISTINCT E.EMP_ID, E.NAME
+    -> FROM EMPLOYEES E
+    -> INNER JOIN PROJECTS P
+    -> ON E.EMP_ID = P.EMP_ID;
++--------+---------+
+| EMP_ID | NAME    |
++--------+---------+
+|    102 | Bhavana |
+|    103 | Charan  |
+|    104 | Divya   |
+|    106 | Farhan  |
+|    107 | Gowri   |
+|    110 | Jagan   |
++--------+---------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT E.NAME, P.PROJECT_NAME
+    -> FROM EMPLOYEES E
+    -> INNER JOIN PROJECTS P
+    -> ON E.EMP_ID = P.EMP_ID;
++---------+----------------------+
+| NAME    | PROJECT_NAME         |
++---------+----------------------+
+| Bhavana | Website Redesign     |
+| Charan  | Mobile Banking App   |
+| Divya   | Marketing Campaign   |
+| Farhan  | Payroll System       |
+| Gowri   | Backend Optimization |
+| Bhavana | Cloud Migration      |
+| Jagan   | Customer Analytics   |
++---------+----------------------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT E.EMP_ID , D.DEPARTMENT_NAME
+    -> FROM EMPLOYEES
+    -> E LEFT JOIN PROJECT P
+    -> ON E.EMP_ID = P.EMP_ID;
+ERROR 1146 (42S02): Table 'pfs3.project' doesn't exist
+mysql> SELECT E.EMP_ID , D.DEPARTMENT_NAME
+    -> FROM EMPLOYEES E
+    -> LEFT JOIN PROJECTS P
+    -> ON E.EMP_ID = P.EMP_ID;
+ERROR 1054 (42S22): Unknown column 'D.DEPARTMENT_NAME' in 'field list'
+mysql> SELECT E.EMP_ID , D.department_NAME
+    -> FROM EMPLOYEES E
+    -> LEFT JOIN PROJECTS P
+    -> ON E.EMP_ID = P.EMP_ID;
+ERROR 1054 (42S22): Unknown column 'D.department_NAME' in 'field list'
+mysql> SELECT E.EMP_ID , D.DEPARTMENT_NAME
+    -> FROM EMPLOYEES E
+    -> LEFT JOIN DEPARTMENTS D
+    -> ON E.department_id= D.department_id;
++--------+-----------------+
+| EMP_ID | DEPARTMENT_NAME |
++--------+-----------------+
+|    101 | Human Resources |
+|    102 | Engineering     |
+|    103 | Engineering     |
+|    104 | Marketing       |
+|    105 | NULL            |
+|    106 | Finance         |
+|    107 | Engineering     |
+|    108 | Operations      |
+|    109 | NULL            |
+|    110 | Marketing       |
++--------+-----------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT D.DEPARTMENT_NAME , E.NAME
+    -> FROM EMPLOYEES E
+    -> RIGHT JOIN DEPARTMENT D
+    -> ON E.department_id= D.department_id;
+ERROR 1146 (42S02): Table 'pfs3.department' doesn't exist
+mysql> SELECT D.DEPARTMENT_NAME , E.NAME
+    -> FROM EMPLOYEES E
+    -> RIGHT JOIN DEPARTMENTS D
+    -> ON E.department_id= D.department_id;
++-----------------+---------+
+| DEPARTMENT_NAME | NAME    |
++-----------------+---------+
+| Human Resources | Arjun   |
+| Engineering     | Gowri   |
+| Engineering     | Charan  |
+| Engineering     | Bhavana |
+| Marketing       | Jagan   |
+| Marketing       | Divya   |
+| Finance         | Farhan  |
+| Operations      | Harish  |
++-----------------+---------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT P.PROJECT_NAME
+    -> E.NAME
+    -> FROM EMPLOYEES E
+    -> RIGHT JOIN 
+    -> PROJECTS P
+    -> ON E.EMP_ID = P.EMP_ID;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '.NAME
+FROM EMPLOYEES E
+RIGHT JOIN 
+PROJECTS P
+ON E.EMP_ID = P.EMP_ID' at line 2
+mysql> SELECT P.PROJECT_NAME,
+    -> E.NAME
+    -> FROM EMPLOYEES E
+    -> RIGHT JOIN 
+    -> PROJECTS P
+    -> ON E.EMP_ID = P.EMP_ID;
++----------------------+---------+
+| PROJECT_NAME         | NAME    |
++----------------------+---------+
+| Website Redesign     | Bhavana |
+| Mobile Banking App   | Charan  |
+| Marketing Campaign   | Divya   |
+| Payroll System       | Farhan  |
+| Backend Optimization | Gowri   |
+| Cloud Migration      | Bhavana |
+| Customer Analytics   | Jagan   |
+| Inventory System     | NULL    |
++----------------------+---------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT E.NAME ,
+    -> D.DEPARTMENT_NAME 
+    -> FROM DEPARTMENTS
+    -> RIGHT JOIN EMPLOYEES E
+    -> ON D.department_id= E.department_id;
+ERROR 1054 (42S22): Unknown column 'D.DEPARTMENT_NAME' in 'field list'
+mysql> SELECT E.NAME,
+    -> D.DEPARTMENT_NAME 
+    -> FROM DEPARTMENTS D
+    -> RIGHT JOIN EMPLOYEES E
+    -> ON D.department_id= E.department_id;
++---------+-----------------+
+| NAME    | DEPARTMENT_NAME |
++---------+-----------------+
+| Arjun   | Human Resources |
+| Bhavana | Engineering     |
+| Charan  | Engineering     |
+| Divya   | Marketing       |
+| Eswar   | NULL            |
+| Farhan  | Finance         |
+| Gowri   | Engineering     |
+| Harish  | Operations      |
+| Ishita  | NULL            |
+| Jagan   | Marketing       |
++---------+-----------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT E.NAME, D.DEPARTMENT_NAME FROM EMPLOYEES E
+    -> LEFT JOIN DEPARTMENTS D
+    -> ON E.department_id=D.department_id
+    -> UNION
+    -> SELECT E.NAME, D.DEPARTMENT_NAME FROM EMPLOYEES E
+    -> RIGHT JOIN DEPARTMENTS D
+    -> ON E.department_id= D.department_id;
++---------+-----------------+
+| NAME    | DEPARTMENT_NAME |
++---------+-----------------+
+| Arjun   | Human Resources |
+| Bhavana | Engineering     |
+| Charan  | Engineering     |
+| Divya   | Marketing       |
+| Eswar   | NULL            |
+| Farhan  | Finance         |
+| Gowri   | Engineering     |
+| Harish  | Operations      |
+| Ishita  | NULL            |
+| Jagan   | Marketing       |
++---------+-----------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT E.NAME, P.PROJECT_NAME
+    -> FROM EMPLOYEES E
+    -> LEFT JOIN PROJECTS P
+    -> ON E.EMP_ID= P.EMP_ID
+    -> UNION
+    -> SELECT E.NAME, P.PROJECT_NAME
+    -> FROM EMPLOYEES E
+    -> RIGHT JOIN PROJECTS P
+    -> ON E.EMP_ID= P.EMP_ID;
++---------+----------------------+
+| NAME    | PROJECT_NAME         |
++---------+----------------------+
+| Arjun   | NULL                 |
+| Bhavana | Cloud Migration      |
+| Bhavana | Website Redesign     |
+| Charan  | Mobile Banking App   |
+| Divya   | Marketing Campaign   |
+| Eswar   | NULL                 |
+| Farhan  | Payroll System       |
+| Gowri   | Backend Optimization |
+| Harish  | NULL                 |
+| Ishita  | NULL                 |
+| Jagan   | Customer Analytics   |
+| NULL    | Inventory System     |
++---------+----------------------+
+12 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMPLOYEES
+    -> ;
++--------+---------+---------------+----------+
+| emp_id | name    | department_id | salary   |
++--------+---------+---------------+----------+
+|    101 | Arjun   |             1 | 50000.00 |
+|    102 | Bhavana |             2 | 65000.00 |
+|    103 | Charan  |             2 | 72000.00 |
+|    104 | Divya   |             3 | 45000.00 |
+|    105 | Eswar   |          NULL | 40000.00 |
+|    106 | Farhan  |             4 | 55000.00 |
+|    107 | Gowri   |             2 | 62000.00 |
+|    108 | Harish  |             5 | 48000.00 |
+|    109 | Ishita  |          NULL | 53000.00 |
+|    110 | Jagan   |             3 | 60000.00 |
++--------+---------+---------------+----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT*FROM DEPARTMENTS;
++---------------+-----------------+
+| department_id | department_name |
++---------------+-----------------+
+|             1 | Human Resources |
+|             2 | Engineering     |
+|             3 | Marketing       |
+|             4 | Finance         |
+|             5 | Operations      |
++---------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT D.DEPARTMENT_NAME 
+    -> ^C
+mysql> SELECT D.DEPARTMENT_NAME, 
+    -> COUNT(E.EMP_ID) AS TOTAL_EMPLOYEES
+    -> FROM DEPARTMENTS D
+    -> LEFT JOIN EMPLOYEES E
+    -> ON D.department_id=E.department_id
+    -> GROUP BY D.department_NAME;
++-----------------+-----------------+
+| DEPARTMENT_NAME | TOTAL_EMPLOYEES |
++-----------------+-----------------+
+| Human Resources |               1 |
+| Engineering     |               3 |
+| Marketing       |               2 |
+| Finance         |               1 |
+| Operations      |               1 |
++-----------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT D.DEPARTMENT_NAME, 
+    -> SUM(E.SALARY) AS TOTAL_SALARY
+    -> FROM DEPARTMENTS D
+    -> LEFT JOIN EMPLOYEES E
+    -> ON D.department_id=E.department_id
+    -> GROUP BY D.department_NAME;
++-----------------+--------------+
+| DEPARTMENT_NAME | TOTAL_SALARY |
++-----------------+--------------+
+| Human Resources |     50000.00 |
+| Engineering     |    199000.00 |
+| Marketing       |    105000.00 |
+| Finance         |     55000.00 |
+| Operations      |     48000.00 |
++-----------------+--------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT E.NAME, COUNT(P.PROJECT_ID) AS TOTAL_PROJECTS
+    -> 
+    -> FROM EMPLOYEES E
+    -> LEFT JOIN POJECTS P
+    -> ON E.EMP_ID = P.EMP_ID
+    -> GROUP BY E.NAME;
+ERROR 1146 (42S02): Table 'pfs3.pojects' doesn't exist
+mysql> SELECT E.NAME, COUNT(P.PROJECT_ID) AS TOTAL_PROJECTS
+    -> FROM EMPLOYEES E
+    -> LEFT JOIN PROJECTS P
+    -> ON E.EMP_ID = P.EMP_ID
+    -> GROUP BY E.NAME;
++---------+----------------+
+| NAME    | TOTAL_PROJECTS |
++---------+----------------+
+| Arjun   |              0 |
+| Bhavana |              2 |
+| Charan  |              1 |
+| Divya   |              1 |
+| Eswar   |              0 |
+| Farhan  |              1 |
+| Gowri   |              1 |
+| Harish  |              0 |
+| Ishita  |              0 |
+| Jagan   |              1 |
++---------+----------------+
+10 rows in set (0.00 sec)
+
+mysql> Terminal close -- exit!

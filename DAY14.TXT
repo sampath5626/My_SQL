@@ -1,0 +1,412 @@
+mysql> USE PFS3;
+Database changed
+mysql> SHOW TABLES;
++---------------------+
+| Tables_in_pfs3      |
++---------------------+
+| company_staff       |
+| course              |
+| course_completed    |
+| departments         |
+| emp                 |
+| employee            |
+| employee_attendance |
+| employees           |
+| orders              |
+| persons             |
+| product             |
+| products            |
+| projects            |
+| sales               |
+| student             |
+| students            |
+| studentscores       |
+| tab1                |
+| tab2                |
++---------------------+
+19 rows in set (0.02 sec)
+
+mysql> SELECT *FROM EMPLOYEES;
++--------+---------+---------------+----------+
+| emp_id | name    | department_id | salary   |
++--------+---------+---------------+----------+
+|    101 | Arjun   |             1 | 50000.00 |
+|    102 | Bhavana |             2 | 65000.00 |
+|    103 | Charan  |             2 | 72000.00 |
+|    104 | Divya   |             3 | 45000.00 |
+|    105 | Eswar   |          NULL | 40000.00 |
+|    106 | Farhan  |             4 | 55000.00 |
+|    107 | Gowri   |             2 | 62000.00 |
+|    108 | Harish  |             5 | 48000.00 |
+|    109 | Ishita  |          NULL | 53000.00 |
+|    110 | Jagan   |             3 | 60000.00 |
++--------+---------+---------------+----------+
+10 rows in set (0.10 sec)
+
+mysql> SELECT *FROM DEPARTMENTS;
++---------------+-----------------+
+| department_id | department_name |
++---------------+-----------------+
+|             1 | Human Resources |
+|             2 | Engineering     |
+|             3 | Marketing       |
+|             4 | Finance         |
+|             5 | Operations      |
++---------------+-----------------+
+5 rows in set (0.02 sec)
+
+mysql> SELECT *FROM PROJECTS;
++------------+----------------------+--------+
+| project_id | project_name         | emp_id |
++------------+----------------------+--------+
+|        201 | Website Redesign     |    102 |
+|        202 | Mobile Banking App   |    103 |
+|        203 | Marketing Campaign   |    104 |
+|        204 | Payroll System       |    106 |
+|        205 | Backend Optimization |    107 |
+|        206 | Cloud Migration      |    102 |
+|        207 | Customer Analytics   |    110 |
+|        208 | Inventory System     |   NULL |
++------------+----------------------+--------+
+8 rows in set (0.09 sec)
+
+mysql> SELECT E.NAME, D.DEPARTMENT, E.SALARY
+    -> FROM EMPLOYEES E
+    -> JOIN DEPARTMENTS D
+    -> ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+    -> ORDER BY E.SALARY;
+ERROR 1054 (42S22): Unknown column 'D.DEPARTMENT' in 'field list'
+mysql> SELECT E.NAME, D.DEPARTMENT_NAME, E.SALARY
+    -> FROM EMPLOYEES E
+    -> JOIN DEPARTMENTS D
+    -> ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+    -> ORDER BY E.SALARY;
++---------+-----------------+----------+
+| NAME    | DEPARTMENT_NAME | SALARY   |
++---------+-----------------+----------+
+| Divya   | Marketing       | 45000.00 |
+| Harish  | Operations      | 48000.00 |
+| Arjun   | Human Resources | 50000.00 |
+| Farhan  | Finance         | 55000.00 |
+| Jagan   | Marketing       | 60000.00 |
+| Gowri   | Engineering     | 62000.00 |
+| Bhavana | Engineering     | 65000.00 |
+| Charan  | Engineering     | 72000.00 |
++---------+-----------------+----------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT E.NAME, D.DEPARTMENT_NAME, E.SALARY
+    -> FROM EMPLOYEES E
+    -> JOIN DEPARTMENTS D
+    -> ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+    -> ORDER BY E.SALARY DESC;
++---------+-----------------+----------+
+| NAME    | DEPARTMENT_NAME | SALARY   |
++---------+-----------------+----------+
+| Charan  | Engineering     | 72000.00 |
+| Bhavana | Engineering     | 65000.00 |
+| Gowri   | Engineering     | 62000.00 |
+| Jagan   | Marketing       | 60000.00 |
+| Farhan  | Finance         | 55000.00 |
+| Arjun   | Human Resources | 50000.00 |
+| Harish  | Operations      | 48000.00 |
+| Divya   | Marketing       | 45000.00 |
++---------+-----------------+----------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT E.NAME, P.PROJECT_NAME
+    -> FROM EMPLOYEES E
+    -> JOIN PROJECTS P
+    -> ON E.EMP_ID = P.EMP_ID
+    -> ORDER BY E.NAME;
++---------+----------------------+
+| NAME    | PROJECT_NAME         |
++---------+----------------------+
+| Bhavana | Website Redesign     |
+| Bhavana | Cloud Migration      |
+| Charan  | Mobile Banking App   |
+| Divya   | Marketing Campaign   |
+| Farhan  | Payroll System       |
+| Gowri   | Backend Optimization |
+| Jagan   | Customer Analytics   |
++---------+----------------------+
+7 rows in set (0.07 sec)
+
+mysql> SELECT DEPARTMENT_NAME,
+    -> ^C
+mysql> SELECT D.DEPARTMENT_NAME'
+    '> ^C
+mysql> SELECT D.DEPARTMENT_NAME,
+    -> COUNT(E.EMP_ID) AS EMP_COUNT
+    -> FROM DEPARTMENTS D
+    -> LEFT JOIN
+    -> EMPLOYEE E
+    -> ON D.DEPARTMENT_ID = E.DEPARTMENT_ID
+    -> ORDER BY EMP_COUNT DESC;
+ERROR 1054 (42S22): Unknown column 'E.DEPARTMENT_ID' in 'on clause'
+mysql> SELECT D.DEPARTMENT_NAME,
+    -> COUNT(E.EMP_ID) AS EMP_COUNT
+    -> FROM DEPARTMENTS D
+    -> LEFT JOIN
+    -> EMPLOYEES E
+    -> ON D.DEPARTMENT_ID = E.DEPARTMENT_ID
+    -> ORDER BY EMP_COUNT DESC;
+ERROR 1140 (42000): In aggregated query without GROUP BY, expression #1 of SELECT list contains nonaggregated column 'pfs3.D.department_name'; this is incompatible with sql_mode=only_full_group_by
+mysql> SELECT D.DEPARTMENT_NAME,
+    -> COUNT(E.EMP_ID) AS EMP_COUNT
+    -> FROM DEPARTMENTS D
+    -> LEFT JOIN
+    -> EMPLOYEES E
+    -> ON D.DEPARTMENT_ID = E.DEPARTMENT_ID
+    -> GROUP BY D.DEPARTMENT_NAME
+    -> ORDER BY EMP_COUNT DESC;
++-----------------+-----------+
+| DEPARTMENT_NAME | EMP_COUNT |
++-----------------+-----------+
+| Engineering     |         3 |
+| Marketing       |         2 |
+| Human Resources |         1 |
+| Finance         |         1 |
+| Operations      |         1 |
++-----------------+-----------+
+5 rows in set (0.07 sec)
+
+mysql> SELECT D.DEPARTMENT_NAME,
+    -> COUNT(E.EMP_ID) AS EMP_COUNT
+    -> FROM DEPARTMENTS D
+    -> LEFT JOIN
+    -> EMPLOYEES E
+    -> ON D.DEPARTMENT_ID = E.DEPARTMENT_ID
+    -> GROUP BY D.DEPARTMENT_NAME
+    -> HAVING EMP_COUNT>1
+    -> ORDER BY EMP_COUNT DESC;
++-----------------+-----------+
+| DEPARTMENT_NAME | EMP_COUNT |
++-----------------+-----------+
+| Engineering     |         3 |
+| Marketing       |         2 |
++-----------------+-----------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT E.NAME, COUNT(P.PROJECT_ID) AS PRO_COUNT
+    -> FROM EMPLOYEES E
+    -> JOIN PROJECTS P ON E.EMP_ID = P.EMP_ID
+    -> GROUP BY E.NAME 
+    -> HAVING PROJECT_COUNT>1
+    -> ORDER BY PROJECT_COUNT DESC;
+ERROR 1054 (42S22): Unknown column 'PROJECT_COUNT' in 'having clause'
+mysql> SELECT E.NAME, COUNT(P.PROJECT_ID) AS PRO_COUNT
+    -> FROM EMPLOYEES E
+    -> JOIN PROJECTS P ON E.EMP_ID = P.EMP_ID
+    -> GROUP BY E.NAME 
+    -> HAVING PROJECT_COUNT>1
+    -> ORDER BY PRO_COUNT DESC;
+ERROR 1054 (42S22): Unknown column 'PROJECT_COUNT' in 'having clause'
+mysql> SELECT E.NAME, COUNT(P.PROJECT_ID) AS PRO_COUNT
+    -> FROM EMPLOYEES E
+    -> JOIN PROJECTS P ON E.EMP_ID = P.EMP_ID
+    -> GROUP BY E.NAME 
+    -> HAVING PRO_COUNT>1
+    -> ORDER BY PRO_COUNT DESC;
++---------+-----------+
+| NAME    | PRO_COUNT |
++---------+-----------+
+| Bhavana |         2 |
++---------+-----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT DEPARTMENT_NAME
+    -> ^C
+mysql> SELECT D.DEPARTMENT_NAME
+    -> SUM (E.SALARY) AS TOTAL_SAL
+    -> FROM DEPARMENTS D
+    -> JOIN EMPLOYEES E 
+    -> ON D.DEPARTMENT_ID = E.DEPARTMENT_ID
+    -> GROUP BY D.DEPARTMENT_NAME
+    -> 
+    -> HAVING TOTAL_SAL>50000
+    -> ORDER BY TOTAL_SAL DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(E.SALARY) AS TOTAL_SAL
+FROM DEPARMENTS D
+JOIN EMPLOYEES E 
+ON D.DEPARTMENT_ID =' at line 2
+mysql> SELECT D.DEPARTMENT_NAME
+    -> SUM (E.SALARY) AS TOTAL_SAL
+    -> FROM DEPARTMENTS D
+    -> JOIN EMPLOYEES E 
+    -> ON D.DEPARTMENT_ID = E.DEPARTMENT_ID
+    -> GROUP BY D.DEPARTMENT_NAME
+    -> HAVING TOTAL_SAL>50000
+    -> ORDER BY TOTAL_SAL DESC;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(E.SALARY) AS TOTAL_SAL
+FROM DEPARTMENTS D
+JOIN EMPLOYEES E 
+ON D.DEPARTMENT_ID ' at line 2
+mysql> SELECT D.DEPARTMENT_NAME,
+    -> SUM (E.SALARY) AS TOTAL_SAL
+    -> FROM DEPARTMENTS D
+    -> JOIN EMPLOYEES E 
+    -> ON D.DEPARTMENT_ID = E.DEPARTMENT_ID
+    -> GROUP BY D.DEPARTMENT_NAME
+    -> HAVING TOTAL_SAL>50000
+    -> ORDER BY TOTAL_SAL DESC;
+ERROR 1630 (42000): FUNCTION pfs3.SUM does not exist. Check the 'Function Name Parsing and Resolution' section in the Reference Manual
+mysql> SELECT D.DEPARTMENT_NAME,
+    -> SUM(E.SALARY) AS TOTAL_SAL
+    -> FROM DEPARTMENTS D
+    -> JOIN EMPLOYEES E 
+    -> ON D.DEPARTMENT_ID = E.DEPARTMENT_ID
+    -> GROUP BY D.DEPARTMENT_NAME
+    -> HAVING TOTAL_SAL>50000
+    -> ORDER BY TOTAL_SAL DESC;
++-----------------+-----------+
+| DEPARTMENT_NAME | TOTAL_SAL |
++-----------------+-----------+
+| Engineering     | 199000.00 |
+| Marketing       | 105000.00 |
+| Finance         |  55000.00 |
++-----------------+-----------+
+3 rows in set (0.00 sec)
+
+
+WHAT IS SUBQUERY
+==================
+
+A SUBQUERY IS QUERY INSIDE ANOTHER QUERY 
+IT IS WRITTEN INSIDE PARANTHESIS() AND ITS RESULT IS USED BY THE OUTER QUERY
+
+IT IS ALSO CALLED AS
+INNER QUERY
+NESTED QUERY
+INNER SELECT
+
+GENERAL SYNTAX
+==============
+SELECT COLOUMN LIST
+FROM TABLE
+WHERE COLOUMN OPERATOR(Select column from table where condition)
+
+
+PORPOSE OF SUBQUERY
+--------------------
+
+To break down complex problems into smaller queries
+to use the result  of one query as input to another
+to avoid multiple steps(write a single query insted of temp tables)
+
+types of subqueries
+====================
+
+1. Single-row-subqueries
+----------------------------
+
+single row sub-query returns exactly one row and one column .THEY USE COMPARISION operators like = , < > <= >= !=
+
+CHARCTERSICS
+------------
+
+RETURNS ONLY ONE VALUE
+CAN USE SINGLE VALUE COMPARISON OPERATORS
+IF SUB-QUERY RETURNS NO ROWS OR MULTIPLE ROWS IT CAUSES ERROR
+
+SYNTAX
+-------
+
+SELECT COLUMNS
+FROM TABLE
+WHERE COLUMN OPRATOR(select column from table where condition)
+
+2. multi row subquery
+=====================
+
+multi rows subqueries returns multiple rows when using any or some condition is true if it matches at least one value returns by the subquery
+
+characteristics
+---------------
+
+return multiple values.
+any and some are interchangeable
+conditions is true if any of the values satisify the condition
+often used with IN,>ANY,<ANY,>=ANY,<=ANY..etc
+
+syntax
+--------
+select columns from table 
+where column operator any/some (select columns from table where condition)
+
+3. MULTI ROW SUB-QUERIES WITH ALL
+The all operator mmeans the condition must be true for all values reurned by the subquery
+
+characterstics
+----------------
+conditions must be true for all values in the subquery result
+often used with >ALL, <ALL, >=ALL <=ALL
+>ALL MEANS GREATER THAM MAXIMUN VALUE
+<ALL MEANS LESS THAN MINIMUM VALUE
+
+SYNTAX
+---------
+SELECT COLUMNS 
+FROM TABLE 
+WHERE COLUMN OPERATOR ALL(SELECT COLUMN FROM TABLE CONDITION)
+
+4. nested subquery
+==================
+
+Nested subqueries are subqueries with in subqueries they can be multiple levels deep and are executed from the inner most to the outermost
+
+characterstics
+===================
+
+multiple levels of testing
+inner queries executed first
+can combine different types of subqueries
+useful for complex conditions
+
+syntax
+------
+select column-list
+from table
+where column = (select column from table where column =(select column from table where condition))
+
+
+5. corelated subquery
+=======================
+corelated subqueries are subqueries that reference columns from the outer query unlike regular subqueries that executes once corelated ecicuted once for each row processed by the outer query
+
+characteristics
+=================
+
+reference columns from the outer query
+executes multiple times(once per outer row)
+cannot be executed independently
+often used with exits, not exits.
+generally slower than non-corelated subqueries
+
+syntax
+=======
+select columns
+from table1 outer_alias
+where condition(select column
+		from table2 inner_alais
+			where inner_alais.column= outer_alias.columm)
+
+5. exits and not exits subquery
+=================================
+exits is used to test weather a subquery return any rows. it retirns any rows it returns true if the subquery returns at least one row, flase otherwise not exits returns true if the subquery returns no rows
+
+characteristics
+------------------
+return true/flase (Boolean result).
+more efficient than IN for larger data sets
+often used with corelated subqueries
+stops execution as soon as the first match is found
+select claise in exits doesn't matter(often use select 1)
+
+syntax
+=======
+exits
+-----
+select columns
+from table1
+where exits(select 1 from table 2 where condition)mysql> Terminal close -- exit!

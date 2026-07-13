@@ -1,0 +1,81 @@
+mysql> USE PFS3;
+Database changed
+mysql> CREATE TABLE STUDENTS(STU_ID, STU_NAME, STU_MOB_NO, 
+    -> ^C
+mysql> CREATE TABLE STUDENTS(
+    -> STU_ID INT,
+    -> NAME VARCHAR(50),
+    -> STU_PHO_NO VARCHAR(10));
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> INSERT INTO STUDENTS VALUES
+    -> (101,SAMPATH,746684666),
+    -> ^C
+mysql> INSERT INTO STUDENTS VALUES
+    -> (101,'SAM','18435434'),
+    -> (101,'RAM','16535434'),
+    -> (103,'JAM','16645434');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE STU_ID = 102 WEHRE NAME = RAM;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '= 102 WEHRE NAME = RAM' at line 1
+mysql> ALTER STUDENTS STU_ID = 102 WEHRE NAME = RAM;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STUDENTS STU_ID = 102 WEHRE NAME = RAM' at line 1
+mysql> ALTER STUDENTS STU_ID IS 102 WEHRE NAME = RAM;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'STUDENTS STU_ID IS 102 WEHRE NAME = RAM' at line 1
+mysql> CREATE USER RAM IDENTIFIED BY 'RAM123';
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> GRANT SELECT, UPDATE ON STUDENTS TO RAM;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE USER CHARAN IDENTIFIED BY 'CHARAN123';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> GRANT INSERT,UPDATE, DELETE ON STUDENTS TO CHARAN;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> grant select on students to charan;
+ERROR 1410 (42000): You are not allowed to create a user with GRANT
+mysql> root
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'root' at line 1
+mysql> grant select on students to charan;
+ERROR 1410 (42000): You are not allowed to create a user with GRANT
+mysql> GRANT INSERT,UPDATE, select, DELETE ON STUDENTS TO CHARAN;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> revoke upadate on students from charan;
+ERROR 3619 (HY000): Illegal privilege level specified for students
+mysql> revoke update on students from charan;
+ERROR 1147 (42000): There is no such grant defined for user 'charan' on host '%' on table 'students'
+mysql> revoke update on students from charan;
+ERROR 1147 (42000): There is no such grant defined for user 'charan' on host '%' on table 'students'
+mysql> revoke insert on students from ram;
+ERROR 1147 (42000): There is no such grant defined for user 'ram' on host '%' on table 'students'
+mysql> revoke insert on students from RAM;
+Query OK, 0 rows affected (0.01 sec)
+
+TRANSACTION
+------------
+A TRANCATION IS A SEQUENCE OF ONE OR MORE SQL OPERATIONS EXECUTED AS A SINGLE LOGICAL UNIT OF WORK IT ENSURES THAT EITHER ALL OPERATIONS ARE COMPLETELY SUCESSFULL OR NONE OF THEM ARE APPLIED TO THE DARABASE
+
+INTERVIEW ONE-LINE ANSWER
+-------------------------
+A TRANSACTION IA A LOGICAL UNIT OF WORK CONSISTING ONE OR MORE SQL STATEMENTS THAT FALLOWS THE ACID PROPERTIES TO MAINTAIN DATA INTIGRITY AND CONSISTENCY
+
+ACID PROPERTIES
+-----------------
+
+A - ATOMICITY : EITHER ALL OPERATIONS HAAPPEN OR NONE HAPPEN
+C - CONSISTENCY : THE DATABASE REMAINS IN A VALID STATE BEFORE AND AFTER THE TRANSATION
+I - ISOLATION : CONCURRENT TRANSACTION DO NOT INTERFACE WITH EACH OTHER
+D - DURABILITY : ONCE COMMITED CHANGES ARE PERMANENT EVEN IF THE SYSTEM CRASHES
+
+TCL COMMANDS
+------------
+1. COMMIT
+2. ROLL BACK
+3. SAVE POINT
+

@@ -1,0 +1,221 @@
+Day -3
+======
+
+SQL Identifiers
+---------------
+SQL identifiers are names used  to identify database Objects such as
+Database name, Table name, Column name, view names, index name, constraints, triggers, stored procedures
+
+while we are declaring an identifiers we have to follow some rules and regulations
+
+the only allowed characters to declare identifiers a-z A_Z or 0-9, _, $
+must be begin with a letter or underscore
+we cant declare identifiers with reserved keywords
+spaces are not considered to declare identifiers
+identifiers are case sensitive
+max length to declare identifiers are 15 characters
+
+
+SQL(structured Query Language)
+-----------------------------
+
+Structured Query Language is a standardized programming language specially designed for managing
+and manipulating relational database it provides declarative syntax that allows user to define what
+data they want retrieve, insert, update or delete without specifying exactly how database executes
+these operations.
+
+
+                                         SQL Commands
+					     |
+DDL                   DML                   DCL                   TCL                    DQL
+---------------------------------------------------------------------------------------------
+-create            -insert              -grant                -commit                 -select
+-Alter             -update              -revoke               -rollback
+-drop              -delete                                    -save point
+-truncate          -lock
+-rename
+
+DDL(Data Definition Language)
+------------------------------
+Create : by using this command to crate a new databases, views, tables, indexes, triggers, stored
+procedures etc
+
+example:
+
+create database
+----------------
+syntax: create database database-name
+
+create table
+------------
+syntax:
+create table-name(
+coloumn-name data type size constraint,--> constraint is optional,
+column-name data type size constraint
+
+2. Alter : by using this alter command to modify the structure of an exiting database object
+3. Drop : by using these command we can drop existing database Object or table permanently
+4. truncate : by using this command to delete all rows present in a table
+5.rename : it is used to rename the table names or columns name ...etc
+
+DML(data manipulation language)
+-------------------------------
+Insert : by using this command we can insert some records into a table
+update : by using this command we can update the existing records based on some condition
+Delete : by using this command we can delete the existing table records based on some condition
+lock : it can be used to control accesses to resource, ensuring that only one transaction can access it
+at time of preventing conflicts
+ 
+DCL (data control language)
+-----------------------------
+Grant : this command is used to give specific permission to a user in database thjis permission might be include the abilitity
+to select or update or delete the data as we as create or drop tables
+2. revome : revoke command is used to take away granted permission from users
+
+TCL (Transaction Control Language)
+----------------------------------
+Commit : this command is used to permanantly save the changes may during the current trensaction once tranction is
+commited it changes became ppermamanent and visible to other transactions
+2. Rollback : if an error occur or if transaction needs to be cancled for any reson rollback is issued to revert the datebase
+in simple it is used to undo operations changes made during the current transactions
+3. save point : it is used to set a point within a transaction through which you can later rollback
+
+DQL(Data Query Language)
+-------------------------
+select : this command is used to retriew data from one or more tables in a databasemysql> CREATE TABLE COMPANY_STAFF(EMP_ID(INT),
+    -> ^C
+mysql> CREATE TABLE COMPANY_STAFF(EMP_ID INT,
+    -> AGE TINYINT,
+    -> EXPERIENCE SMALLINT,,
+    -> ^C
+mysql> CREATE TABLE COMPANY_STAFF(EMP_ID INT,
+    -> AGE TINYINT,
+    -> EXPERIENCE SMALLINT,
+    -> GENDER CHAR(1),
+    -> EMP_NAME VARCHAR(50)
+    -> EMP_NAME VARCHAR(50)
+    -> ^C
+mysql> CREATE TABLE COMPANY_STAFF(EMP_ID INT,
+    -> AGE TINYINT,
+    -> CREATE TABLE COMPANY_STAFF(EMP_ID(INT),
+    -> ^C
+mysql> CREATE TABLE COMPANY_STAFF(EMP_ID(INT),
+    -> AGE TINYINT,
+    -> EXPERIENCE SMALLINT,
+    -> GENDER CHAR(1),
+    -> EMP_NAME VARCHAR(50),
+    -> ADRESS TINYTEXT,
+    -> SALARY DECIMAL(10,2),
+    -> DEPARTMENT ENUM('HR','IT','SALES','FINANCE','SUPPORT')
+    -> ,SKILLS SET('JAVA','PYTHON','SQL',EXCEL','COMMUNICATION'),
+    '> JOINING_DATE DATE)
+    '> ;
+    '> ^C
+mysql> CREATE TABLE COMPANY_STAFF(EMP_ID(INT),
+    -> AGE TINYINT,
+    -> EXPERIENCE SMALLINT,
+    -> GENDER CHAR(1),
+    -> EMP_NAME VARCHAR(50),
+    -> ADRESS TINYTEXT,
+    -> SALARY DECIMAL(10,2),
+    -> SKILLS SET('JAVA','PYTHON','SQL',EXCEL','COMMUNICATION'),
+    '> SALARY DECIMAL(10,2),
+    '> ^C
+mysql> CREATE TABLE COMPANY_STAFF(EMP_ID(INT),
+    -> AGE TINYINT,
+    -> EXPERIENCE SMALLINT,
+    -> GENDER CHAR(1),
+    -> EMP_NAME VARCHAR(50),
+    -> ADRESS TINYTEXT,
+    -> SALARY DECIMAL(10,2),
+    -> SKILLS SET('JAVA','PYTHON','SQL',EXCEL','COMMUNICATION'),
+    '> DEPARTMENT ENUM('HR','IT','SALES','FINANCE','SUPPORT'),
+    '> JOINING_DATE DATE);
+    '> ^C
+mysql> CREATE TABLE COMPANY_STAFF(EMP_ID INT,
+    -> AGE TINYINT,
+    -> EXPERIENCE SMALLINT,
+    -> GENDER CHAR(1),
+    -> EMP_NAME VARCHAR(50),
+    -> ADRESS TINYTEXT,
+    -> SALARY DECIMAL(10,2),
+    -> SKILLS SET('JAVA','PYTHON','SQL',EXCEL','COMMUNICATION'),
+    '> DEPARTMENT ENUM('HR','IT','SALES','FINANCE','SUPPORT'),
+    '> JOINING_DATE DATE);
+    '> 
+    '> TEE
+    '> ^C
+mysql> CREATE TABLE COMPANY_STAFF(EMP_ID INT,
+    -> AGE TINYINT,
+    -> EXPERIENCE SMALLINT,
+    -> GENDER CHAR(1),
+    -> EMP_NAME VARCHAR(50),
+    -> ADRESS TINYTEXT,
+    -> SALARY DECIMAL(10,2),
+    -> SKILLS SET('JAVA','PYTHON','SQL','EXCEL','COMMUNICATION'),
+    -> DEPARTMENT ENUM('HR','IT','SALES','FINANCE','SUPPORT'),
+    -> JOINING_DATE DATE);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> DESC COMPANY_STAFF;
++--------------+----------------------------------------------------+------+-----+---------+-------+
+| Field        | Type                                               | Null | Key | Default | Extra |
++--------------+----------------------------------------------------+------+-----+---------+-------+
+| EMP_ID       | int                                                | YES  |     | NULL    |       |
+| AGE          | tinyint                                            | YES  |     | NULL    |       |
+| EXPERIENCE   | smallint                                           | YES  |     | NULL    |       |
+| GENDER       | char(1)                                            | YES  |     | NULL    |       |
+| EMP_NAME     | varchar(50)                                        | YES  |     | NULL    |       |
+| ADRESS       | tinytext                                           | YES  |     | NULL    |       |
+| SALARY       | decimal(10,2)                                      | YES  |     | NULL    |       |
+| SKILLS       | set('JAVA','PYTHON','SQL','EXCEL','COMMUNICATION') | YES  |     | NULL    |       |
+| DEPARTMENT   | enum('HR','IT','SALES','FINANCE','SUPPORT')        | YES  |     | NULL    |       |
+| JOINING_DATE | date                                               | YES  |     | NULL    |       |
++--------------+----------------------------------------------------+------+-----+---------+-------+
+10 rows in set (0.00 sec)
+
+mysql> ALTER TABLE COMPANY_STAFF ADD EMAIL TINYTEXT;
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE COMPANY_STAFF PHONE_NUMBER VARCHAR(12);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'PHONE_NUMBER VARCHAR(12)' at line 1
+mysql> ALTER TABLE COMPANY_STAFF ADD PHONE_NUMBER VARCHAR(12);
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE COMPANY_STAFF ADD BONUS VARCHAR(10,2) AFTER DEPARTMENT;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',2) AFTER DEPARTMENT' at line 1
+mysql> ALTER TABLE COMPANY_STAFF ADD BONUS VARCHAR(10,2) AFTER SALARY;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',2) AFTER SALARY' at line 1
+mysql> ALTER TABLE COMPANY_STAFF ADD BONUS DECIMAL(10,2) AFTER SALARY;
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE COMPANY_STAFF ADD STATUS VARCHAR(20) AFTER DEPARTMENT;
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE COMPANY_STAFF ADD COMPANY_NAME VARCHAR(30) FIRST;
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE COMPANY_STAFF
+    -> ADD QUALIFICATION VARCHAR(30) AFTER EMP_NAME;
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE COMPANY_STAFF
+    -> COLUMN  EMP_NAME VARCHAR(30);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COLUMN  EMP_NAME VARCHAR(30)' at line 2
+mysql> ALTER TABLE COMPANY_STAFF
+    -> COLUMN EMP_NAME EMP_NAME VARCHAR(30);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COLUMN EMP_NAME EMP_NAME VARCHAR(30)' at line 2
+mysql> ALTER TABLE COMPANY_STAFF
+    -> COLUMN EMP_NAME EMPLOYEE_NAME VARCHAR(30);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'COLUMN EMP_NAME EMPLOYEE_NAME VARCHAR(30)' at line 2
+mysql> ALTER TABLE COMPANY_STAFF
+    -> CHANGE EMP_NAME EMPLOYEE_NAME VARCHAR(30);
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+

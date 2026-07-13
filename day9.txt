@@ -1,0 +1,833 @@
+mysql> use pfs3;
+Database changed
+mysql> CREATE TABLE ORDERS(
+    -> ID INT,
+    -> CUS_NAME VARCHAR(30),
+    -> ORDER_DATE DATE,
+    -> TOTAL_AMOUNT DECIMAL(10,2)
+    -> );
+Query OK, 0 rows affected (0.14 sec)
+
+mysql> DESC ORDERS;
++--------------+---------------+------+-----+---------+-------+
+| Field        | Type          | Null | Key | Default | Extra |
++--------------+---------------+------+-----+---------+-------+
+| ID           | int           | YES  |     | NULL    |       |
+| CUS_NAME     | varchar(30)   | YES  |     | NULL    |       |
+| ORDER_DATE   | date          | YES  |     | NULL    |       |
+| TOTAL_AMOUNT | decimal(10,2) | YES  |     | NULL    |       |
++--------------+---------------+------+-----+---------+-------+
+4 rows in set (0.08 sec)
+
+mysql> INSERT INTO ORDERS VALUES
+    -> ^C
+mysql> INSERT INTO Orders VALUES
+    ->  (1, 'Alice', '2024-03-01', 1500.00),
+    ->  (2, 'Bob', '2024-03-05', 450.00),
+    ->  (3, 'Charlie', '2024-03-10', 2500.00),
+    ->  (4, 'Diana', '2024-03-15', 800.00),
+    ->  (5, 'Eve', '2024-03-20', 1200.00),
+    ->  (6, 'Frank', '2024-03-25', 3000.00),
+    ->  (7, 'Grace', '2024-04-02', 1800.00),
+    ->  (8, 'Henry', '2024-04-08', 950.00),
+    ->  (9, 'Ivy', '2024-04-12', 2750.00),
+    ->  (10, 'Jack', '2024-04-18', 650.00),
+    ->  (11, 'Kevin', '2024-04-22', 4200.00),
+    ->  (12, 'Lily', '2024-05-01', 1350.00),
+    ->  (13, 'Michael', '2024-05-08', 5000.00),
+    ->  (14, 'Nancy', '2024-05-15', 2250.00),
+    ->  (15, 'Oliver', '2024-05-25', 900.00);
+Query OK, 15 rows affected (0.08 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM ORDERS WHERE ORDER_DATE BETWEEN '2024-03-03' AND '2024-03-10';
++------+----------+------------+--------------+
+| ID   | CUS_NAME | ORDER_DATE | TOTAL_AMOUNT |
++------+----------+------------+--------------+
+|    2 | Bob      | 2024-03-05 |       450.00 |
+|    3 | Charlie  | 2024-03-10 |      2500.00 |
++------+----------+------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> UPDATE ORDERS SET TOTAL_AMOUNT = TOTAL_AMOUNT+1000 WHERE ORDER_TIME BETWEEN '2024-03-04'AND '2024-03-10'; 
+ERROR 1054 (42S22): Unknown column 'ORDER_TIME' in 'where clause'
+mysql> UPDATE ORDERS SET TOTAL_AMOUNT = TOTAL_AMOUNT+1000 WHERE ORDER_DATE BETWEEN '2024-03-04'AND '2024-03-10'; 
+Query OK, 2 rows affected (0.07 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> SELECT *FROM ORDERS WHERE ORDER_DATE BETWEEN '2024-03-03' AND '2024-03-10';
++------+----------+------------+--------------+
+| ID   | CUS_NAME | ORDER_DATE | TOTAL_AMOUNT |
++------+----------+------------+--------------+
+|    2 | Bob      | 2024-03-05 |      1450.00 |
+|    3 | Charlie  | 2024-03-10 |      3500.00 |
++------+----------+------------+--------------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT *FROM ORDERS;
++------+----------+------------+--------------+
+| ID   | CUS_NAME | ORDER_DATE | TOTAL_AMOUNT |
++------+----------+------------+--------------+
+|    1 | Alice    | 2024-03-01 |      1500.00 |
+|    2 | Bob      | 2024-03-05 |      1450.00 |
+|    3 | Charlie  | 2024-03-10 |      3500.00 |
+|    4 | Diana    | 2024-03-15 |       800.00 |
+|    5 | Eve      | 2024-03-20 |      1200.00 |
+|    6 | Frank    | 2024-03-25 |      3000.00 |
+|    7 | Grace    | 2024-04-02 |      1800.00 |
+|    8 | Henry    | 2024-04-08 |       950.00 |
+|    9 | Ivy      | 2024-04-12 |      2750.00 |
+|   10 | Jack     | 2024-04-18 |       650.00 |
+|   11 | Kevin    | 2024-04-22 |      4200.00 |
+|   12 | Lily     | 2024-05-01 |      1350.00 |
+|   13 | Michael  | 2024-05-08 |      5000.00 |
+|   14 | Nancy    | 2024-05-15 |      2250.00 |
+|   15 | Oliver   | 2024-05-25 |       900.00 |
++------+----------+------------+--------------+
+15 rows in set (0.00 sec)
+
+mysql> DELETE FROM ORDERS WHERE ORDER_DATE BETWEEN '2024-03-10' AND '2024-03-20';
+Query OK, 3 rows affected (0.08 sec)
+
+mysql> SELECT *FROM ORDERS;
++------+----------+------------+--------------+
+| ID   | CUS_NAME | ORDER_DATE | TOTAL_AMOUNT |
++------+----------+------------+--------------+
+|    1 | Alice    | 2024-03-01 |      1500.00 |
+|    2 | Bob      | 2024-03-05 |      1450.00 |
+|    6 | Frank    | 2024-03-25 |      3000.00 |
+|    7 | Grace    | 2024-04-02 |      1800.00 |
+|    8 | Henry    | 2024-04-08 |       950.00 |
+|    9 | Ivy      | 2024-04-12 |      2750.00 |
+|   10 | Jack     | 2024-04-18 |       650.00 |
+|   11 | Kevin    | 2024-04-22 |      4200.00 |
+|   12 | Lily     | 2024-05-01 |      1350.00 |
+|   13 | Michael  | 2024-05-08 |      5000.00 |
+|   14 | Nancy    | 2024-05-15 |      2250.00 |
+|   15 | Oliver   | 2024-05-25 |       900.00 |
++------+----------+------------+--------------+
+12 rows in set (0.07 sec)
+
+mysql> CREATE TABLE Emp (
+    ->  id INT,
+    ->  name VARCHAR(100),
+    ->  dept VARCHAR(20),
+    ->  salary INT
+    ->  );
+ERROR 1050 (42S01): Table 'emp' already exists
+mysql> DROP TABLE EMP;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE Emp (
+    ->  id INT,
+    ->  name VARCHAR(100),
+    ->  dept VARCHAR(20),
+    ->  salary INT
+    ->  );
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> INSERT INTO Emp VALUES
+    ->  (1, 'Alice', 'HR', 35000),
+    ->  (2, 'Bob', 'IT', 50000),
+    ->  (3, 'Charlie', 'Finance', 45000),
+    ->  (4, 'Diana', 'Marketing', 40000),
+    ->  (5, 'Eve', 'IT', 55000),
+    ->  (6, 'Frank', 'Finance', 48000),
+    ->  (7, 'Grace', 'Sales', 37000),
+    ->  (8, 'Henry', 'Admin', 42000),
+    ->  (9, 'Ivy', 'HR', 39000),
+    ->  (10, 'Jack', 'Sales', 46000),
+    ->  (11, 'Kevin', 'IT', 60000),
+    ->  (12, 'Lily', 'Marketing', 41000),
+    ->  (13, 'Michael', 'Admin', 38000),
+    ->  (14, 'Nancy', 'Finance', 52000),
+    ->  (15, 'Oliver', 'HR', 43000);
+Query OK, 15 rows affected (0.05 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql> SELECT *FROM EMP;
++------+---------+-----------+--------+
+| id   | name    | dept      | salary |
++------+---------+-----------+--------+
+|    1 | Alice   | HR        |  35000 |
+|    2 | Bob     | IT        |  50000 |
+|    3 | Charlie | Finance   |  45000 |
+|    4 | Diana   | Marketing |  40000 |
+|    5 | Eve     | IT        |  55000 |
+|    6 | Frank   | Finance   |  48000 |
+|    7 | Grace   | Sales     |  37000 |
+|    8 | Henry   | Admin     |  42000 |
+|    9 | Ivy     | HR        |  39000 |
+|   10 | Jack    | Sales     |  46000 |
+|   11 | Kevin   | IT        |  60000 |
+|   12 | Lily    | Marketing |  41000 |
+|   13 | Michael | Admin     |  38000 |
+|   14 | Nancy   | Finance   |  52000 |
+|   15 | Oliver  | HR        |  43000 |
++------+---------+-----------+--------+
+15 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMP WHERE DEPT IN('HR' , 'FINANCE');
++------+---------+---------+--------+
+| id   | name    | dept    | salary |
++------+---------+---------+--------+
+|    1 | Alice   | HR      |  35000 |
+|    3 | Charlie | Finance |  45000 |
+|    6 | Frank   | Finance |  48000 |
+|    9 | Ivy     | HR      |  39000 |
+|   14 | Nancy   | Finance |  52000 |
+|   15 | Oliver  | HR      |  43000 |
++------+---------+---------+--------+
+6 rows in set (0.00 sec)
+
+mysql> UPDATE EMP 
+    -> SALARY = SALARY+2000
+    -> WHERE DEPT IN ('HR', 'MARKETING');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '= SALARY+2000
+WHERE DEPT IN ('HR', 'MARKETING')' at line 2
+mysql> UPDATE EMP SET
+    -> SALARY = SALARY+2000
+    -> WHERE DEPT IN ('HR', 'MARKETING');
+Query OK, 5 rows affected (0.07 sec)
+Rows matched: 5  Changed: 5  Warnings: 0
+
+mysql> SELECT *FROM EMP;
++------+---------+-----------+--------+
+| id   | name    | dept      | salary |
++------+---------+-----------+--------+
+|    1 | Alice   | HR        |  37000 |
+|    2 | Bob     | IT        |  50000 |
+|    3 | Charlie | Finance   |  45000 |
+|    4 | Diana   | Marketing |  42000 |
+|    5 | Eve     | IT        |  55000 |
+|    6 | Frank   | Finance   |  48000 |
+|    7 | Grace   | Sales     |  37000 |
+|    8 | Henry   | Admin     |  42000 |
+|    9 | Ivy     | HR        |  41000 |
+|   10 | Jack    | Sales     |  46000 |
+|   11 | Kevin   | IT        |  60000 |
+|   12 | Lily    | Marketing |  43000 |
+|   13 | Michael | Admin     |  38000 |
+|   14 | Nancy   | Finance   |  52000 |
+|   15 | Oliver  | HR        |  45000 |
++------+---------+-----------+--------+
+15 rows in set (0.00 sec)
+
+mysql> DELETE FROM EMP
+    -> WHERE DEPT IN ('FINANCE','MARKETING');
+Query OK, 5 rows affected (0.08 sec)
+
+mysql> SELECT * FROM EMP;
++------+---------+-------+--------+
+| id   | name    | dept  | salary |
++------+---------+-------+--------+
+|    1 | Alice   | HR    |  37000 |
+|    2 | Bob     | IT    |  50000 |
+|    5 | Eve     | IT    |  55000 |
+|    7 | Grace   | Sales |  37000 |
+|    8 | Henry   | Admin |  42000 |
+|    9 | Ivy     | HR    |  41000 |
+|   10 | Jack    | Sales |  46000 |
+|   11 | Kevin   | IT    |  60000 |
+|   13 | Michael | Admin |  38000 |
+|   15 | Oliver  | HR    |  45000 |
++------+---------+-------+--------+
+10 rows in set (0.00 sec)
+
+mysql> DROP TABLE EMP;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> --LIKE OPERATOR
+    -> ^C
+mysql> CREATE TABLE Emp (
+    ->  id INT,
+    ->  name VARCHAR(100),
+    ->  dept VARCHAR(20),
+    ->  salary INT
+    ->  );
+Query OK, 0 rows affected (0.11 sec)
+
+mysql> 
+mysql> -- STEP 2: Insert Records
+mysql> INSERT INTO Emp VALUES
+    ->  (1, 'Rahul', 'IT', 50000),
+    ->  (2, 'Ramesh', 'HR', 35000),
+    ->  (3, 'Karan', 'Finance', 45000),
+    ->  (4, 'Mahesh', 'Marketing', 40000),
+    ->  (5, 'Suresh', 'IT', 55000),
+    ->  (6, 'Arjun', 'Sales', 38000),
+    ->  (7, 'Manish', 'Admin', 42000),
+    ->  (8, 'Ganesh', 'Finance', 47000),
+    ->  (9, 'Naresh', 'HR', 39000),
+    ->  (10, 'Rohan', 'IT', 52000),
+    ->  (11, 'Mohan', 'Sales', 41000),
+    ->  (12, 'Kishan', 'Marketing', 43000),
+    ->  (13, 'Dinesh', 'Admin', 46000),
+    ->  (14, 'Rajesh', 'Finance', 51000),
+    ->  (15, 'Kiran', 'IT', 48000);
+Query OK, 15 rows affected (0.01 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> select*from emp;
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    1 | Rahul  | IT        |  50000 |
+|    2 | Ramesh | HR        |  35000 |
+|    3 | Karan  | Finance   |  45000 |
+|    4 | Mahesh | Marketing |  40000 |
+|    5 | Suresh | IT        |  55000 |
+|    6 | Arjun  | Sales     |  38000 |
+|    7 | Manish | Admin     |  42000 |
+|    8 | Ganesh | Finance   |  47000 |
+|    9 | Naresh | HR        |  39000 |
+|   10 | Rohan  | IT        |  52000 |
+|   11 | Mohan  | Sales     |  41000 |
+|   12 | Kishan | Marketing |  43000 |
+|   13 | Dinesh | Admin     |  46000 |
+|   14 | Rajesh | Finance   |  51000 |
+|   15 | Kiran  | IT        |  48000 |
++------+--------+-----------+--------+
+15 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMP WHERE NAME LIKE 'R%';
++------+--------+---------+--------+
+| id   | name   | dept    | salary |
++------+--------+---------+--------+
+|    1 | Rahul  | IT      |  50000 |
+|    2 | Ramesh | HR      |  35000 |
+|   10 | Rohan  | IT      |  52000 |
+|   14 | Rajesh | Finance |  51000 |
++------+--------+---------+--------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMP WHERE NAME LIKE '%SH';
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    2 | Ramesh | HR        |  35000 |
+|    4 | Mahesh | Marketing |  40000 |
+|    5 | Suresh | IT        |  55000 |
+|    7 | Manish | Admin     |  42000 |
+|    8 | Ganesh | Finance   |  47000 |
+|    9 | Naresh | HR        |  39000 |
+|   13 | Dinesh | Admin     |  46000 |
+|   14 | Rajesh | Finance   |  51000 |
++------+--------+-----------+--------+
+8 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMP WHERE NAME LIKE '%SH%';
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    2 | Ramesh | HR        |  35000 |
+|    4 | Mahesh | Marketing |  40000 |
+|    5 | Suresh | IT        |  55000 |
+|    7 | Manish | Admin     |  42000 |
+|    8 | Ganesh | Finance   |  47000 |
+|    9 | Naresh | HR        |  39000 |
+|   12 | Kishan | Marketing |  43000 |
+|   13 | Dinesh | Admin     |  46000 |
+|   14 | Rajesh | Finance   |  51000 |
++------+--------+-----------+--------+
+9 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMP WHERE NAME LIKE '%AR%';
++------+--------+---------+--------+
+| id   | name   | dept    | salary |
++------+--------+---------+--------+
+|    3 | Karan  | Finance |  45000 |
+|    6 | Arjun  | Sales   |  38000 |
+|    9 | Naresh | HR      |  39000 |
++------+--------+---------+--------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMP WHERE NAME LIKE '_____';
++------+-------+---------+--------+
+| id   | name  | dept    | salary |
++------+-------+---------+--------+
+|    1 | Rahul | IT      |  50000 |
+|    3 | Karan | Finance |  45000 |
+|    6 | Arjun | Sales   |  38000 |
+|   10 | Rohan | IT      |  52000 |
+|   11 | Mohan | Sales   |  41000 |
+|   15 | Kiran | IT      |  48000 |
++------+-------+---------+--------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMP WHERE NAME LIKE 'K%N' ;
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    3 | Karan  | Finance   |  45000 |
+|   12 | Kishan | Marketing |  43000 |
+|   15 | Kiran  | IT        |  48000 |
++------+--------+-----------+--------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMP WHERE NAME LIKE '_A%';
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    1 | Rahul  | IT        |  50000 |
+|    2 | Ramesh | HR        |  35000 |
+|    3 | Karan  | Finance   |  45000 |
+|    4 | Mahesh | Marketing |  40000 |
+|    7 | Manish | Admin     |  42000 |
+|    8 | Ganesh | Finance   |  47000 |
+|    9 | Naresh | HR        |  39000 |
+|   14 | Rajesh | Finance   |  51000 |
++------+--------+-----------+--------+
+8 rows in set (0.07 sec)
+
+mysql> SELECT *FROM EMP WHERE NAME LIKE '%N';
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    3 | Karan  | Finance   |  45000 |
+|    6 | Arjun  | Sales     |  38000 |
+|   10 | Rohan  | IT        |  52000 |
+|   11 | Mohan  | Sales     |  41000 |
+|   12 | Kishan | Marketing |  43000 |
+|   15 | Kiran  | IT        |  48000 |
++------+--------+-----------+--------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT *FROM EMP WHERE NAME LIKE 'M%E%';
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    4 | Mahesh | Marketing |  40000 |
++------+--------+-----------+--------+
+1 row in set (0.00 sec)
+
+mysql> SELECT *FROM EMP WHERE NAME LIKE '_____H';
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    2 | Ramesh | HR        |  35000 |
+|    4 | Mahesh | Marketing |  40000 |
+|    5 | Suresh | IT        |  55000 |
+|    7 | Manish | Admin     |  42000 |
+|    8 | Ganesh | Finance   |  47000 |
+|    9 | Naresh | HR        |  39000 |
+|   13 | Dinesh | Admin     |  46000 |
+|   14 | Rajesh | Finance   |  51000 |
++------+--------+-----------+--------+
+8 rows in set (0.00 sec)
+
+mysql> UPDATE EMP WHERE SALARY = SALARY+2000 WHERE NAME LIKE 'R%';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'WHERE SALARY = SALARY+2000 WHERE NAME LIKE 'R%'' at line 1
+mysql> UPDATE EMP SET SALARY = SALARY+2000 WHERE NAME LIKE 'R%';
+Query OK, 4 rows affected (0.01 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+mysql> SELECT *FROM EMP;
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    1 | Rahul  | IT        |  52000 |
+|    2 | Ramesh | HR        |  37000 |
+|    3 | Karan  | Finance   |  45000 |
+|    4 | Mahesh | Marketing |  40000 |
+|    5 | Suresh | IT        |  55000 |
+|    6 | Arjun  | Sales     |  38000 |
+|    7 | Manish | Admin     |  42000 |
+|    8 | Ganesh | Finance   |  47000 |
+|    9 | Naresh | HR        |  39000 |
+|   10 | Rohan  | IT        |  54000 |
+|   11 | Mohan  | Sales     |  41000 |
+|   12 | Kishan | Marketing |  43000 |
+|   13 | Dinesh | Admin     |  46000 |
+|   14 | Rajesh | Finance   |  53000 |
+|   15 | Kiran  | IT        |  48000 |
++------+--------+-----------+--------+
+15 rows in set (0.00 sec)
+
+mysql> UPDATE EMP SET SALARY = SALARY+3000 WHERE NAME LIKE '%SH';
+Query OK, 8 rows affected (0.08 sec)
+Rows matched: 8  Changed: 8  Warnings: 0
+
+mysql> SELECT *FROM EMP;
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    1 | Rahul  | IT        |  52000 |
+|    2 | Ramesh | HR        |  40000 |
+|    3 | Karan  | Finance   |  45000 |
+|    4 | Mahesh | Marketing |  43000 |
+|    5 | Suresh | IT        |  58000 |
+|    6 | Arjun  | Sales     |  38000 |
+|    7 | Manish | Admin     |  45000 |
+|    8 | Ganesh | Finance   |  50000 |
+|    9 | Naresh | HR        |  42000 |
+|   10 | Rohan  | IT        |  54000 |
+|   11 | Mohan  | Sales     |  41000 |
+|   12 | Kishan | Marketing |  43000 |
+|   13 | Dinesh | Admin     |  49000 |
+|   14 | Rajesh | Finance   |  56000 |
+|   15 | Kiran  | IT        |  48000 |
++------+--------+-----------+--------+
+15 rows in set (0.00 sec)
+
+mysql> UPDATE EMP SET SALARY = SALARY+1000 WHERE NAME LIKE '%AR%';
+Query OK, 3 rows affected (0.07 sec)
+Rows matched: 3  Changed: 3  Warnings: 0
+
+mysql> SELECT *FROM EMP;
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    1 | Rahul  | IT        |  52000 |
+|    2 | Ramesh | HR        |  40000 |
+|    3 | Karan  | Finance   |  46000 |
+|    4 | Mahesh | Marketing |  43000 |
+|    5 | Suresh | IT        |  58000 |
+|    6 | Arjun  | Sales     |  39000 |
+|    7 | Manish | Admin     |  45000 |
+|    8 | Ganesh | Finance   |  50000 |
+|    9 | Naresh | HR        |  43000 |
+|   10 | Rohan  | IT        |  54000 |
+|   11 | Mohan  | Sales     |  41000 |
+|   12 | Kishan | Marketing |  43000 |
+|   13 | Dinesh | Admin     |  49000 |
+|   14 | Rajesh | Finance   |  56000 |
+|   15 | Kiran  | IT        |  48000 |
++------+--------+-----------+--------+
+15 rows in set (0.00 sec)
+
+mysql> UPDATE EMP SET SALARY = SALARY+500 WHERE NAME LIKE '_____';
+Query OK, 6 rows affected (0.08 sec)
+Rows matched: 6  Changed: 6  Warnings: 0
+
+mysql> SELECT *FROM EMP;
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    1 | Rahul  | IT        |  52500 |
+|    2 | Ramesh | HR        |  40000 |
+|    3 | Karan  | Finance   |  46500 |
+|    4 | Mahesh | Marketing |  43000 |
+|    5 | Suresh | IT        |  58000 |
+|    6 | Arjun  | Sales     |  39500 |
+|    7 | Manish | Admin     |  45000 |
+|    8 | Ganesh | Finance   |  50000 |
+|    9 | Naresh | HR        |  43000 |
+|   10 | Rohan  | IT        |  54500 |
+|   11 | Mohan  | Sales     |  41500 |
+|   12 | Kishan | Marketing |  43000 |
+|   13 | Dinesh | Admin     |  49000 |
+|   14 | Rajesh | Finance   |  56000 |
+|   15 | Kiran  | IT        |  48500 |
++------+--------+-----------+--------+
+15 rows in set (0.00 sec)
+
+mysql> UPDATE EMP SET SALARY = SALARY+500 WHERE NAME LIKE '_A___';
+Query OK, 2 rows affected (0.08 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> SELECT *FROM EMP;
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    1 | Rahul  | IT        |  53000 |
+|    2 | Ramesh | HR        |  40000 |
+|    3 | Karan  | Finance   |  47000 |
+|    4 | Mahesh | Marketing |  43000 |
+|    5 | Suresh | IT        |  58000 |
+|    6 | Arjun  | Sales     |  39500 |
+|    7 | Manish | Admin     |  45000 |
+|    8 | Ganesh | Finance   |  50000 |
+|    9 | Naresh | HR        |  43000 |
+|   10 | Rohan  | IT        |  54500 |
+|   11 | Mohan  | Sales     |  41500 |
+|   12 | Kishan | Marketing |  43000 |
+|   13 | Dinesh | Admin     |  49000 |
+|   14 | Rajesh | Finance   |  56000 |
+|   15 | Kiran  | IT        |  48500 |
++------+--------+-----------+--------+
+15 rows in set (0.00 sec)
+
+mysql> UPDATE EMP SET SALARY = SALARY+500 WHERE NAME LIKE '_A%';
+Query OK, 8 rows affected (0.08 sec)
+Rows matched: 8  Changed: 8  Warnings: 0
+
+mysql> DELETE FROM EMP WHERE NAME LIKE 'R%';
+Query OK, 4 rows affected (0.02 sec)
+
+mysql> SELECT *FROM EMP;
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    3 | Karan  | Finance   |  47500 |
+|    4 | Mahesh | Marketing |  43500 |
+|    5 | Suresh | IT        |  58000 |
+|    6 | Arjun  | Sales     |  39500 |
+|    7 | Manish | Admin     |  45500 |
+|    8 | Ganesh | Finance   |  50500 |
+|    9 | Naresh | HR        |  43500 |
+|   11 | Mohan  | Sales     |  41500 |
+|   12 | Kishan | Marketing |  43000 |
+|   13 | Dinesh | Admin     |  49000 |
+|   15 | Kiran  | IT        |  48500 |
++------+--------+-----------+--------+
+11 rows in set (0.00 sec)
+
+mysql> DELETE FROM EMP WHERE NAME LIKE '%SH';
+Query OK, 6 rows affected (0.01 sec)
+
+mysql> SELECT *FROM EMP;
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    3 | Karan  | Finance   |  47500 |
+|    6 | Arjun  | Sales     |  39500 |
+|   11 | Mohan  | Sales     |  41500 |
+|   12 | Kishan | Marketing |  43000 |
+|   15 | Kiran  | IT        |  48500 |
++------+--------+-----------+--------+
+5 rows in set (0.00 sec)
+
+mysql> DELETE FROM EMP WHERE NAME LIKE '_____';
+Query OK, 4 rows affected (0.07 sec)
+
+mysql> SELECT *FROM EMP;
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|   12 | Kishan | Marketing |  43000 |
++------+--------+-----------+--------+
+1 row in set (0.00 sec)
+
+mysql> DELETE FROM EMP WHERE NAME LIKE 'K%N';
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT *FROM EMP;
+Empty set (0.00 sec)
+
+mysql> DELETE FROM EMP WHERE NAME LIKE '_A%';
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> --AGGRIGATE FUNCTIONS
+    -> __AGGRIGATE FUNCTIONS
+    -> ^C
+mysql> -- AGGRIGATE FUNCTIONS PERFORM CALCULATIONS ON MULTIPLE ROWS ANS RETURN A SINGLE COLUMN 
+mysql> -- THEY ARE VARIOUS AGGEREGATE FUNCTIONS. SUCH AS
+mysql> -- MIN(); PERFORM MIN VALUE
+mysql> --MAX() RETURN THE HIGHEST VALUE 
+    -> --COUNT() COUNT THE NO OF ROWS
+    -> --SUM() CALCULATE THE NUMERIC VALUES
+    -> --AVG() CALCULATE THE AVERAGE VALUE
+    -> ^C
+mysql> DROP EMP;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'EMP' at line 1
+mysql> DROP TABLE EMP;
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> CREATE TABLE Emp (
+    ->  id INT,
+    ->  name VARCHAR(100),
+    ->  dept VARCHAR(20),
+    ->  salary INT
+    ->  );
+Query OK, 0 rows affected (0.10 sec)
+
+mysql> 
+mysql> -- STEP 2: Insert Records
+mysql> INSERT INTO Emp VALUES
+    ->  (1, 'Rahul', 'IT', 50000),
+    ->  (2, 'Ramesh', 'HR', 35000),
+    ->  (3, 'Karan', 'Finance', 45000),
+    ->  (4, 'Mahesh', 'Marketing', 40000),
+    ->  (5, 'Suresh', 'IT', 55000),
+    ->  (6, 'Arjun', 'Sales', 38000),
+    ->  (7, 'Manish', 'Admin', 42000),
+    ->  (8, 'Ganesh', 'Finance', 47000),
+    ->  (9, 'Naresh', 'HR', 39000),
+    ->  (10, 'Rohan', 'IT', 52000),
+    ->  (11, 'Mohan', 'Sales', 41000),
+    ->  (12, 'Kishan', 'Marketing', 43000),
+    ->  (13, 'Dinesh', 'Admin', 46000),
+    ->  (14, 'Rajesh', 'Finance', 51000),
+    ->  (15, 'Kiran', 'IT', 48000);
+Query OK, 15 rows affected (0.01 sec)
+Records: 15  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> select*from emp;
++------+--------+-----------+--------+
+| id   | name   | dept      | salary |
++------+--------+-----------+--------+
+|    1 | Rahul  | IT        |  50000 |
+|    2 | Ramesh | HR        |  35000 |
+|    3 | Karan  | Finance   |  45000 |
+|    4 | Mahesh | Marketing |  40000 |
+|    5 | Suresh | IT        |  55000 |
+|    6 | Arjun  | Sales     |  38000 |
+|    7 | Manish | Admin     |  42000 |
+|    8 | Ganesh | Finance   |  47000 |
+|    9 | Naresh | HR        |  39000 |
+|   10 | Rohan  | IT        |  52000 |
+|   11 | Mohan  | Sales     |  41000 |
+|   12 | Kishan | Marketing |  43000 |
+|   13 | Dinesh | Admin     |  46000 |
+|   14 | Rajesh | Finance   |  51000 |
+|   15 | Kiran  | IT        |  48000 |
++------+--------+-----------+--------+
+15 rows in set (0.00 sec)
+
+mysql> SELECT MIN(SALARY) AS MINIMUM_SALARY FROM EMP;
++----------------+
+| MINIMUM_SALARY |
++----------------+
+|          35000 |
++----------------+
+1 row in set (0.07 sec)
+
+mysql> SELECT MAX(SALARY) AS  MAXIMUN_SALARY FROM EMP;
++----------------+
+| MAXIMUN_SALARY |
++----------------+
+|          55000 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT SUM(SALARY) AS TOTAL_SALARY FROM EMP;
++--------------+
+| TOTAL_SALARY |
++--------------+
+|       672000 |
++--------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) AS EMPLOYEE_COUNT FROM EMP;
++----------------+
+| EMPLOYEE_COUNT |
++----------------+
+|             15 |
++----------------+
+1 row in set (0.07 sec)
+
+mysql> SELECT AVG(SALARY) AS AVG_SALARY  FROM EMP;
++------------+
+| AVG_SALARY |
++------------+
+| 44800.0000 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> -- SYSTEM INFORMATION FUNCTIONS
+mysql> --1. CURDATE()      RETURNS CURRENT DATE
+    -> --2. CURTIMR()      RETURNS CURRENT TIME
+    -> --3. NOW()          RETURNS CURRENT DATE AND TIME
+    -> --4. DATABASE()     RETURNS CURRENT DATABASE NAME
+    -> --5. USER()SE()     RETURNS CURRENT LOGGED IN USER
+    -> --6. CURRENR_USER() RETURNS THE AUTHENTICATED MYSQL ACCOUNT
+    -> --7. VERSION()      RETURNS THE MYSQL CURRENT VERSION
+    -> --8. SYSDATE()      RETURNS THE CURRENT SYSTEM DATE AND TIME
+    -> --9. CONNECTION_ID  RETURNS THE CURRENT CONNECTION ID
+    -> --10. UTC_DATE      RETURNS THE CURRENT UTC DATA
+    -> --11. UTC_TIME      RETURNS THE CURRENT UTC TIME
+    -> --12. UTC_TIMESTAMP() RETURNS THE CURRENT UTC DATE AND TIME
+    -> 
+    -> ^C
+mysql> SELECT CURTIME();
++-----------+
+| CURTIME() |
++-----------+
+| 10:38:07  |
++-----------+
+1 row in set (0.07 sec)
+
+mysql> SELECT CURDATE();
++------------+
+| CURDATE()  |
++------------+
+| 2026-07-02 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT NOW();
++---------------------+
+| NOW()               |
++---------------------+
+| 2026-07-02 10:38:29 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT DATABASE();
++------------+
+| DATABASE() |
++------------+
+| pfs3       |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT USER();
++----------------+
+| USER()         |
++----------------+
+| root@localhost |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT CURRENT_USER()
+    -> ;
++----------------+
+| CURRENT_USER() |
++----------------+
+| root@localhost |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT VERSION()
+    -> ;
++-----------+
+| VERSION() |
++-----------+
+| 8.0.46    |
++-----------+
+1 row in set (0.06 sec)
+
+mysql> SELECT SYSDATE();
++---------------------+
+| SYSDATE()           |
++---------------------+
+| 2026-07-02 10:40:15 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT CONNECTION_ID();
++-----------------+
+| CONNECTION_ID() |
++-----------------+
+|               9 |
++-----------------+
+1 row in set (0.07 sec)
+
+mysql> SELECT UTC_DATE();
++------------+
+| UTC_DATE() |
++------------+
+| 2026-07-02 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT UTC_TIME();
++------------+
+| UTC_TIME() |
++------------+
+| 05:11:00   |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT UTC_TIMESTAMP();
++---------------------+
+| UTC_TIMESTAMP()     |
++---------------------+
+| 2026-07-02 05:11:37 |
++---------------------+
+1 row in set (0.00 sec)
+
+mysql> Terminal close -- exit!
